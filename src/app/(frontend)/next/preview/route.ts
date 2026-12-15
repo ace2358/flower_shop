@@ -4,6 +4,7 @@ import { NextRequest } from 'next/server'
 import { getPayload } from 'payload'
 import { getSafeRedirect } from 'payload/shared'
 
+import { env } from '@/lib/env'
 import configPromise from '@payload-config'
 
 import type { PayloadRequest } from 'payload'
@@ -21,7 +22,7 @@ export async function GET(req: NextRequest): Promise<Response> {
   const path = searchParams.get('path')
   const previewSecret = searchParams.get('previewSecret')
 
-  if (previewSecret !== process.env.PREVIEW_SECRET) {
+  if (!env.PREVIEW_SECRET || previewSecret !== env.PREVIEW_SECRET) {
     return new Response('You are not allowed to preview this page', { status: 403 })
   }
 
