@@ -30,6 +30,18 @@ const track = <T extends { id: number }>(
 
 beforeAll(async () => {
   payload = await getPayload({ config: await config })
+  // On an empty database the first user is promoted to admin (see Users), so make sure the
+  // editor fixture is never the first user.
+  if ((await payload.count({ collection: 'users' })).totalDocs === 0) {
+    track(
+      'users',
+      await payload.create({
+        collection: 'users',
+        data: { email: `${run}-admin@example.com`, password: 'test-password', role: 'admin' },
+        context: ctx,
+      }),
+    )
+  }
   editor = track(
     'users',
     await payload.create({
@@ -122,6 +134,7 @@ describe('public visibility', () => {
   })
 
   it('does not let an editor promote themselves', async () => {
+    expect(editor.role).toBe('editor')
     const updated = await payload.update({
       collection: 'users',
       id: editor.id,
