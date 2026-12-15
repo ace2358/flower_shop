@@ -26,6 +26,17 @@ export const Footer: GlobalConfig = {
         },
       },
     },
+    {
+      name: 'policies',
+      type: 'array',
+      label: 'Chính sách',
+      admin: {
+        description: 'Liên kết chính sách (giao hàng, đổi trả, bảo mật) ở cuối trang.',
+        initCollapsed: true,
+      },
+      fields: [link({ appearances: false })],
+      maxRows: 6,
+    },
   ],
   hooks: {
     afterChange: [revalidateFooter],

@@ -110,10 +110,12 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
+    'site-settings': SiteSetting;
     header: Header;
     footer: Footer;
   };
   globalsSelect: {
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
   };
@@ -1627,6 +1629,59 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Tên shop, liên hệ, địa chỉ, giờ mở cửa và tài khoản ngân hàng cho VietQR.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  shopName: string;
+  defaultOgImage?: (number | null) | Media;
+  /**
+   * Ví dụ 0901 234 567
+   */
+  hotline?: string | null;
+  /**
+   * https://zalo.me/…
+   */
+  zaloUrl?: string | null;
+  /**
+   * https://m.me/…
+   */
+  messengerUrl?: string | null;
+  facebookUrl?: string | null;
+  address?: string | null;
+  geo?: {
+    lat?: number | null;
+    lng?: number | null;
+  };
+  openingHours?:
+    | {
+        days: ('Mo' | 'Tu' | 'We' | 'Th' | 'Fr' | 'Sa' | 'Su')[];
+        opens: string;
+        closes: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Chỉ quản trị viên được sửa.
+   */
+  bank?: {
+    /**
+     * Ví dụ 970436 (Vietcombank)
+     */
+    bin?: string | null;
+    accountNo?: string | null;
+    /**
+     * Viết hoa không dấu, ví dụ NGUYEN VAN A
+     */
+    accountName?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header".
  */
@@ -1681,8 +1736,68 @@ export interface Footer {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Liên kết chính sách (giao hàng, đổi trả, bảo mật) ở cuối trang.
+   */
+  policies?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  shopName?: T;
+  defaultOgImage?: T;
+  hotline?: T;
+  zaloUrl?: T;
+  messengerUrl?: T;
+  facebookUrl?: T;
+  address?: T;
+  geo?:
+    | T
+    | {
+        lat?: T;
+        lng?: T;
+      };
+  openingHours?:
+    | T
+    | {
+        days?: T;
+        opens?: T;
+        closes?: T;
+        id?: T;
+      };
+  bank?:
+    | T
+    | {
+        bin?: T;
+        accountNo?: T;
+        accountName?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1713,6 +1828,20 @@ export interface HeaderSelect<T extends boolean = true> {
  */
 export interface FooterSelect<T extends boolean = true> {
   navItems?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  policies?:
     | T
     | {
         link?:
