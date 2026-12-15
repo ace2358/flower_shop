@@ -19,6 +19,7 @@ export default defineConfig({
             NEXT_PUBLIC_SITE_URL: 'http://localhost:3000',
             SITE_ENV: 'development',
             SITE_INDEXABLE: 'false',
+            LOG_LEVEL: 'silent',
           },
         },
       },

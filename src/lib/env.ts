@@ -32,6 +32,7 @@ export const envSchema = z
     NEXT_PUBLIC_SITE_URL: urlWithoutTrailingSlash,
     SITE_ENV: z.enum(['development', 'staging', 'production']).default('development'),
     SITE_INDEXABLE: booleanString,
+    LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).optional(),
 
     // Template features (draft preview, scheduled publish jobs)
     PREVIEW_SECRET: optional,
