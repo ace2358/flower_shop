@@ -1,10 +1,9 @@
-import { formatDateTime } from 'src/utilities/formatDateTime'
 import React from 'react'
 
-import type { Post } from '@/payload-types'
-
 import { Media } from '@/components/Media'
+import type { Post } from '@/payload-types'
 import { formatAuthors } from '@/utilities/formatAuthors'
+import { formatDateTime } from 'src/utilities/formatDateTime'
 
 export const PostHero: React.FC<{
   post: Post

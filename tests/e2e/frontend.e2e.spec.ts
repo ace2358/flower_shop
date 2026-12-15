@@ -1,17 +1,24 @@
-import { test, expect, Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 
-test.describe('Frontend', () => {
-  let page: Page
-
-  test.beforeAll(async ({ browser }, testInfo) => {
-    const context = await browser.newContext()
-    page = await context.newPage()
+test.describe('Frontend smoke', () => {
+  test('home page loads with a heading', async ({ page }) => {
+    const response = await page.goto('/')
+    expect(response?.status()).toBe(200)
+    await expect(page.locator('h1').first()).toBeVisible()
   })
 
-  test('can load homepage', async ({ page }) => {
-    await page.goto('http://localhost:3000')
-    await expect(page).toHaveTitle(/Payload Website Template/)
-    const heading = page.locator('h1').first()
-    await expect(heading).toHaveText('Payload Website Template')
+  test('unknown URL returns the Vietnamese 404 page', async ({ page }) => {
+    const response = await page.goto('/khong-ton-tai-trang-nay')
+    expect(response?.status()).toBe(404)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Không tìm thấy trang')
+    await expect(page.getByRole('link', { name: 'Về trang chủ' })).toBeVisible()
+  })
+
+  test('responses carry a request id and security headers', async ({ page }) => {
+    const response = await page.goto('/')
+    const headers = response?.headers() ?? {}
+    expect(headers['x-request-id']).toBeTruthy()
+    expect(headers['x-content-type-options']).toBe('nosniff')
+    expect(headers['x-frame-options']).toBe('SAMEORIGIN')
   })
 })

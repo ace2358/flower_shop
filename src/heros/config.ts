@@ -1,5 +1,3 @@
-import type { Field } from 'payload'
-
 import {
   FixedToolbarFeature,
   HeadingFeature,
@@ -8,6 +6,8 @@ import {
 } from '@payloadcms/richtext-lexical'
 
 import { linkGroup } from '@/fields/linkGroup'
+
+import type { Field } from 'payload'
 
 export const hero: Field = {
   name: 'hero',

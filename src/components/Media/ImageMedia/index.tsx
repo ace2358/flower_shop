@@ -1,15 +1,14 @@
 'use client'
 
-import type { StaticImageData } from 'next/image'
-
-import { cn } from '@/utilities/ui'
 import NextImage from 'next/image'
 import React from 'react'
 
-import type { Props as MediaProps } from '../types'
-
 import { cssVariables } from '@/cssVariables'
 import { getMediaUrl } from '@/utilities/getMediaUrl'
+import { cn } from '@/utilities/ui'
+
+import type { Props as MediaProps } from '../types'
+import type { StaticImageData } from 'next/image'
 
 const { breakpoints } = cssVariables
 
@@ -22,7 +21,7 @@ const placeholderBlur =
  *
  * This component passes a **relative** `src` (e.g. `/media/...`) to Next.js Image.
  * The `getMediaUrl` utility constructs the full URL by prepending the base URL from env vars
- * (NEXT_PUBLIC_SERVER_URL). Next.js then optimizes this using `remotePatterns` configured
+ * (NEXT_PUBLIC_SITE_URL). Next.js then optimizes this using `remotePatterns` configured
  * in next.config.js — no custom `loader` needed.
  *
  * Flow:

@@ -1,5 +1,3 @@
-import type { CollectionSlug, GlobalSlug, Payload, PayloadRequest, File } from 'payload'
-
 import { contactForm as contactFormData } from './contact-form'
 import { contact as contactPageData } from './contact-page'
 import { home } from './home'
@@ -9,6 +7,8 @@ import { imageHero1 } from './image-hero-1'
 import { post1 } from './post-1'
 import { post2 } from './post-2'
 import { post3 } from './post-3'
+
+import type { CollectionSlug, GlobalSlug, Payload, PayloadRequest, File } from 'payload'
 
 const collections: CollectionSlug[] = [
   'categories',
@@ -103,6 +103,7 @@ export const seed = async ({
       collection: 'users',
       data: {
         name: 'Demo Author',
+        role: 'editor',
         email: 'demo-author@example.com',
         password: 'password',
       },

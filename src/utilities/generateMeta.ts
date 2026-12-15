@@ -1,9 +1,8 @@
-import type { Metadata } from 'next'
+import { getServerSideURL } from './getURL'
+import { mergeOpenGraph } from './mergeOpenGraph'
 
 import type { Media, Page, Post, Config } from '../payload-types'
-
-import { mergeOpenGraph } from './mergeOpenGraph'
-import { getServerSideURL } from './getURL'
+import type { Metadata } from 'next'
 
 const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
   const serverUrl = getServerSideURL()
