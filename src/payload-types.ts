@@ -578,6 +578,10 @@ export interface Post {
   id: number;
   title: string;
   heroImage?: (number | null) | Media;
+  /**
+   * Hiện ở danh sách bài viết, tối đa 160 ký tự.
+   */
+  excerpt?: string | null;
   content: {
     root: {
       type: string;
@@ -595,6 +599,10 @@ export interface Post {
   };
   relatedPosts?: (number | Post)[] | null;
   categories?: (number | Category)[] | null;
+  /**
+   * Hiện cuối bài viết để khách đặt ngay.
+   */
+  relatedProducts?: (number | Product)[] | null;
   meta?: {
     title?: string | null;
     /**
@@ -1527,9 +1535,11 @@ export interface FormBlockSelect<T extends boolean = true> {
 export interface PostsSelect<T extends boolean = true> {
   title?: T;
   heroImage?: T;
+  excerpt?: T;
   content?: T;
   relatedPosts?: T;
   categories?: T;
+  relatedProducts?: T;
   meta?:
     | T
     | {

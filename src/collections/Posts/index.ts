@@ -80,6 +80,13 @@ export const Posts: CollectionConfig<'posts'> = {
               relationTo: 'media',
             },
             {
+              name: 'excerpt',
+              type: 'textarea',
+              label: 'Tóm tắt',
+              maxLength: 160,
+              admin: { description: 'Hiện ở danh sách bài viết, tối đa 160 ký tự.' },
+            },
+            {
               name: 'content',
               type: 'richText',
               editor: lexicalEditor({
@@ -126,6 +133,18 @@ export const Posts: CollectionConfig<'posts'> = {
               },
               hasMany: true,
               relationTo: 'categories',
+            },
+            {
+              name: 'relatedProducts',
+              type: 'relationship',
+              label: 'Mẫu hoa liên quan',
+              admin: {
+                position: 'sidebar',
+                description: 'Hiện cuối bài viết để khách đặt ngay.',
+              },
+              hasMany: true,
+              maxRows: 8,
+              relationTo: 'products',
             },
           ],
           label: 'Meta',
