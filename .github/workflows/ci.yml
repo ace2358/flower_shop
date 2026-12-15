@@ -63,8 +63,17 @@ jobs:
       - name: Unit tests
         run: pnpm test
 
+      - name: Generated types are up to date
+        run: pnpm generate:types && git diff --exit-code src/payload-types.ts
+
       - name: Migrate database
         run: pnpm migrate
+
+      - name: Integration tests
+        run: pnpm test:int
+
+      - name: Seed runs cleanly
+        run: pnpm seed
 
       - name: Build
         run: pnpm build
