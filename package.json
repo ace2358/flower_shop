@@ -1,8 +1,7 @@
 {
   "name": "flower-shop",
   "version": "1.0.0",
-  "description": "Website template for Payload",
-  "license": "MIT",
+  "description": "Family flower shop: public site and CMS (Next.js + Payload 3)",
   "type": "module",
   "scripts": {
     "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
@@ -12,14 +11,18 @@
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "ii": "cross-env NODE_OPTIONS=--no-deprecation pnpm --ignore-workspace install",
-    "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
-    "lint:fix": "cross-env NODE_OPTIONS=--no-deprecation eslint . --fix",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "reinstall": "cross-env NODE_OPTIONS=--no-deprecation rm -rf node_modules && rm pnpm-lock.yaml && pnpm --ignore-workspace install",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "test": "pnpm run test:int && pnpm run test:e2e",
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
-    "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"
+    "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "prepare": "husky"
   },
   "dependencies": {
     "@payloadcms/admin-bar": "3.96.0",
@@ -67,7 +70,9 @@
     "autoprefixer": "^10.4.19",
     "eslint": "^9.16.0",
     "eslint-config-next": "16.4.6",
+    "husky": "^9.1.7",
     "jsdom": "28.0.0",
+    "lint-staged": "^17.7.0",
     "postcss": "^8.5.28",
     "prettier": "^3.4.2",
     "tailwindcss": "^4.1.18",
@@ -86,6 +91,16 @@
       "sharp",
       "esbuild",
       "unrs-resolver"
+    ]
+  },
+  "private": true,
+  "lint-staged": {
+    "*.{js,jsx,mjs,ts,tsx,mts,cts}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css,scss,yml,yaml}": [
+      "prettier --write"
     ]
   }
 }
