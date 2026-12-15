@@ -25,7 +25,7 @@ export default defineConfig({
       // Most customers are on phones; the admin is used on desktop.
       name: 'mobile-chromium',
       use: { ...devices['Pixel 7'] },
-      testIgnore: /admin\.e2e\.spec\.ts/,
+      testIgnore: /(admin|editor-product)\.e2e\.spec\.ts/,
     },
     {
       name: 'desktop-chromium',
