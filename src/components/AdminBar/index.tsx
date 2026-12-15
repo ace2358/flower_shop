@@ -3,10 +3,11 @@
 import type { PayloadAdminBarProps, PayloadMeUser } from '@payloadcms/admin-bar'
 
 import { cn } from '@/utilities/ui'
-import { useSelectedLayoutSegments } from 'next/navigation'
+
 import { PayloadAdminBar } from '@payloadcms/admin-bar'
-import React, { useState } from 'react'
+import { useSelectedLayoutSegments } from 'next/navigation'
 import { useRouter } from 'next/navigation'
+import React, { useState } from 'react'
 
 import './index.scss'
 

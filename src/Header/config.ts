@@ -1,7 +1,8 @@
-import type { GlobalConfig } from 'payload'
-
 import { link } from '@/fields/link'
+
 import { revalidateHeader } from './hooks/revalidateHeader'
+
+import type { GlobalConfig } from 'payload'
 
 export const Header: GlobalConfig = {
   slug: 'header',

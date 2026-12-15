@@ -1,5 +1,6 @@
-import type { Media, User } from '@/payload-types'
 import { RequiredDataFromCollectionSlug } from 'payload'
+
+import type { Media, User } from '@/payload-types'
 
 export type PostArgs = {
   heroImage: Media

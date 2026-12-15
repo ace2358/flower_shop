@@ -1,8 +1,9 @@
-import type { BannerBlock as BannerBlockProps } from 'src/payload-types'
-
-import { cn } from '@/utilities/ui'
 import React from 'react'
+
 import RichText from '@/components/RichText'
+import { cn } from '@/utilities/ui'
+
+import type { BannerBlock as BannerBlockProps } from 'src/payload-types'
 
 type Props = {
   className?: string

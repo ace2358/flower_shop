@@ -1,5 +1,6 @@
-import type { Form } from '@/payload-types'
 import { RequiredDataFromCollectionSlug } from 'payload'
+
+import type { Form } from '@/payload-types'
 
 type ContactArgs = {
   contactForm: Form

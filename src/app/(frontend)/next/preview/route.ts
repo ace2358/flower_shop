@@ -1,12 +1,12 @@
-import type { PayloadRequest } from 'payload'
-import { getPayload } from 'payload'
-import { getSafeRedirect } from 'payload/shared'
-
 import { draftMode } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { NextRequest } from 'next/server'
+import { getPayload } from 'payload'
+import { getSafeRedirect } from 'payload/shared'
 
 import configPromise from '@payload-config'
+
+import type { PayloadRequest } from 'payload'
 
 export type PreviewSearchParams = {
   path: string
