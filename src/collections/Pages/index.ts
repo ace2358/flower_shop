@@ -10,8 +10,8 @@ import { slugField } from 'payload'
 import { hero } from '@/heros/config'
 
 import { revalidateDelete, revalidatePage } from './hooks/revalidatePage'
-import { authenticated } from '../../access/authenticated'
-import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
+import { isEditorOrAdmin } from '../../access/isEditorOrAdmin'
+import { publishedOnly } from '../../access/publishedOnly'
 import { Archive } from '../../blocks/ArchiveBlock/config'
 import { CallToAction } from '../../blocks/CallToAction/config'
 import { Content } from '../../blocks/Content/config'
@@ -25,10 +25,10 @@ import type { CollectionConfig } from 'payload'
 export const Pages: CollectionConfig<'pages'> = {
   slug: 'pages',
   access: {
-    create: authenticated,
-    delete: authenticated,
-    read: authenticatedOrPublished,
-    update: authenticated,
+    create: isEditorOrAdmin,
+    delete: isEditorOrAdmin,
+    read: publishedOnly,
+    update: isEditorOrAdmin,
   },
   // This config controls what's populated by default when a page is referenced
   // https://payloadcms.com/docs/queries/select#defaultpopulate-collection-config-property

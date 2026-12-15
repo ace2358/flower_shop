@@ -8,7 +8,7 @@ import {
 } from '@payloadcms/richtext-lexical'
 
 import { anyone } from '../access/anyone'
-import { authenticated } from '../access/authenticated'
+import { isEditorOrAdmin } from '../access/isEditorOrAdmin'
 
 import type { CollectionConfig } from 'payload'
 
@@ -19,10 +19,10 @@ export const Media: CollectionConfig = {
   slug: 'media',
   folders: true,
   access: {
-    create: authenticated,
-    delete: authenticated,
+    create: isEditorOrAdmin,
+    delete: isEditorOrAdmin,
     read: anyone,
-    update: authenticated,
+    update: isEditorOrAdmin,
   },
   fields: [
     {
