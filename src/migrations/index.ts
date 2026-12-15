@@ -3,6 +3,7 @@ import * as migration_20261215_085541_add_user_roles from './20261215_085541_add
 import * as migration_20261215_095758_site_settings_and_footer_policies from './20261215_095758_site_settings_and_footer_policies';
 import * as migration_20261215_100053_media_sizes_and_required_alt from './20261215_100053_media_sizes_and_required_alt';
 import * as migration_20261215_100206_categories_type_content_drafts from './20261215_100206_categories_type_content_drafts';
+import * as migration_20261215_100344_products from './20261215_100344_products';
 
 export const migrations = [
   {
@@ -28,6 +29,11 @@ export const migrations = [
   {
     up: migration_20261215_100206_categories_type_content_drafts.up,
     down: migration_20261215_100206_categories_type_content_drafts.down,
-    name: '20261215_100206_categories_type_content_drafts'
+    name: '20261215_100206_categories_type_content_drafts',
+  },
+  {
+    up: migration_20261215_100344_products.up,
+    down: migration_20261215_100344_products.down,
+    name: '20261215_100344_products'
   },
 ];
