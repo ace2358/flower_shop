@@ -1,17 +1,14 @@
-import { test, expect, Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 
-test.describe('Frontend', () => {
-  let page: Page
-
-  test.beforeAll(async ({ browser }, testInfo) => {
-    const context = await browser.newContext()
-    page = await context.newPage()
+test.describe('Frontend smoke', () => {
+  test('home page loads with a heading', async ({ page }) => {
+    const response = await page.goto('/')
+    expect(response?.status()).toBe(200)
+    await expect(page.locator('h1').first()).toBeVisible()
   })
 
-  test('can load homepage', async ({ page }) => {
-    await page.goto('http://localhost:3000')
-    await expect(page).toHaveTitle(/Payload Website Template/)
-    const heading = page.locator('h1').first()
-    await expect(heading).toHaveText('Payload Website Template')
+  test('unknown URL returns 404', async ({ page }) => {
+    const response = await page.goto('/khong-ton-tai-trang-nay')
+    expect(response?.status()).toBe(404)
   })
 })
