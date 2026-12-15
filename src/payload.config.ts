@@ -72,6 +72,9 @@ export default buildConfig({
   plugins,
   secret: env.PAYLOAD_SECRET,
   sharp,
+  upload: {
+    limits: { fileSize: 10_000_000 }, // 10 MB per upload
+  },
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
