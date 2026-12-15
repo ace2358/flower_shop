@@ -4,6 +4,7 @@
  */
 import { getPayload, type CollectionSlug, type Payload, type RequestContext } from 'payload'
 
+import { env } from '@/lib/env'
 import config from '@payload-config'
 
 import { DISTRICTS, FLOWER_TYPES, OCCASIONS, POSTS, PRODUCTS, SEED_EDITOR } from './data'
@@ -149,7 +150,7 @@ export async function seed(payload: Payload): Promise<void> {
   const editorId = await upsert(payload, 'users', 'email', SEED_EDITOR.email, {
     ...SEED_EDITOR,
     role: 'editor',
-    password: process.env.SEED_EDITOR_PASSWORD || 'editor-dev-password',
+    password: env.SEED_EDITOR_PASSWORD || 'editor-dev-password',
   })
 
   log('posts')
@@ -202,7 +203,7 @@ export async function seed(payload: Payload): Promise<void> {
 }
 
 async function main() {
-  if (process.env.SITE_ENV === 'production') {
+  if (env.SITE_ENV === 'production') {
     throw new Error('Refusing to seed a production database (SITE_ENV=production).')
   }
   const payload = await getPayload({ config })

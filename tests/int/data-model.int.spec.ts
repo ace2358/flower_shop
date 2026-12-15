@@ -3,7 +3,7 @@
  * order codes/totals are generated server-side. Runs against the database in .env
  * (migrated). Creates its own fixtures and removes them afterwards.
  */
-import { getPayload, type Payload } from 'payload'
+import { getPayload, type Payload, type RequiredDataFromCollectionSlug } from 'payload'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { ORDER_CODE_PATTERN } from '@/features/orders/order.code'
@@ -76,12 +76,13 @@ async function makeProduct(status: 'draft' | 'published') {
     'products',
     await payload.create({
       collection: 'products',
+      // slug is generated from the name by the slug field hook
       data: {
         name: `Hoa ${status} ${productCount} ${run}`,
         price: 450000,
         images: [image.id],
         _status: status,
-      },
+      } as RequiredDataFromCollectionSlug<'products'>,
       draft: status === 'draft',
       context: ctx,
     }),
@@ -145,7 +146,7 @@ describe('orders', () => {
           fee: 30000,
           sameDayCutoff: '14:00',
           _status: 'published',
-        },
+        } as RequiredDataFromCollectionSlug<'delivery-areas'>,
         context: ctx,
       }),
     )

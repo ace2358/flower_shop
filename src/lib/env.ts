@@ -32,6 +32,8 @@ export const envSchema = z
     NEXT_PUBLIC_SITE_URL: urlWithoutTrailingSlash,
     SITE_ENV: z.enum(['development', 'staging', 'production']).default('development'),
     SITE_INDEXABLE: booleanString,
+    /** Password for the sample editor created by `pnpm seed` (development only). */
+    SEED_EDITOR_PASSWORD: optional,
     LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).optional(),
 
     // Template features (draft preview, scheduled publish jobs)
