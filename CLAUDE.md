@@ -118,7 +118,7 @@ flower-shop/
 │  │  ├─ dates.ts              # TZ helpers (Asia/Ho_Chi_Minh)
 │  │  ├─ slug.ts               # Vietnamese-aware slugify
 │  │  └─ rate-limit.ts
-│  └─ middleware.ts            # (or proxy.ts on newer Next; follow what the template uses)
+│  └─ proxy.ts                 # Next 16 "proxy" (formerly middleware); logic in lib/proxy-handler.ts
 └─ tests/
    ├─ unit/                    # vitest
    └─ e2e/                     # playwright smoke tests
@@ -285,10 +285,11 @@ export async function createOrderAction(input: unknown): Promise<Result<{ code: 
 
 ## 7. Middleware & cross-cutting concerns
 
-**`middleware.ts` (or `proxy.ts`): keep it thin**
+**`proxy.ts` (Next 16's name for middleware): keep it thin**
 - Staging protection: if `SITE_ENV=staging`, require HTTP Basic Auth for frontend routes and add `X-Robots-Tag: noindex, nofollow`.
 - Attach/propagate `x-request-id`.
-- Trailing-slash / lowercase URL normalization (301).
+- Lowercase URL normalization (301) for frontend paths. Trailing slashes use Next's built-in permanent (308) redirect.
+- `X-Robots-Tag: noindex, nofollow` on every response unless `SITE_INDEXABLE=true`.
 - Do **not** do DB calls in middleware. CMS-managed redirects are handled by the Payload redirects plugin + Next `redirects`.
 
 **`next.config` headers**
@@ -309,7 +310,9 @@ export async function createOrderAction(input: unknown): Promise<Result<{ code: 
 **Environment** (`lib/env.ts`)
 - Validate all env vars with zod at boot; crash early with a clear message.
 - Required: `DATABASE_URI`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SITE_URL`, `SITE_ENV` (`development|staging|production`), `SITE_INDEXABLE`.
-- Optional (feature-flagged): `R2_*`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TURNSTILE_*`, `ANTHROPIC_API_KEY`, `VIETQR_BANK_BIN`, `VIETQR_ACCOUNT_NO`, `VIETQR_ACCOUNT_NAME`, `STAGING_BASIC_AUTH`.
+- Optional (feature-flagged): `R2_*`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `ANTHROPIC_API_KEY`, `VIETQR_BANK_BIN`, `VIETQR_ACCOUNT_NO`, `VIETQR_ACCOUNT_NAME`, `STAGING_BASIC_AUTH` (required when `SITE_ENV=staging`), `LOG_LEVEL`.
+- Template features: `PREVIEW_SECRET` (draft/live preview), `CRON_SECRET` (jobs endpoint).
+- `SITE_INDEXABLE=true` is only allowed with `SITE_ENV=production`. Server code imports `env` from `@/lib/env`; client code reads `process.env.NEXT_PUBLIC_*`.
 
 ---
 
@@ -332,24 +335,24 @@ Build with field builders from `src/fields/`. All public content collections: `v
 ## 9. Phases (do in order)
 
 ### Phase 0 — Project setup
-- [ ] `pnpm create payload-app@latest -t website` (Postgres), commit untouched baseline
-- [ ] Remove template pieces not needed (keep Pages, Posts, Media, Categories, Users, Header, Footer, SEO/redirects/form-builder/search plugins); commit
-- [ ] TS strict, ESLint (next + import order), Prettier, `lint-staged` + `husky` pre-commit
-- [ ] `lib/env.ts` with zod validation; `.env.example`
-- [ ] `docker-compose.dev.yml` (Postgres 16 + volume); `pnpm dev` works against it
-- [ ] Vitest + Playwright installed with one passing sample test each
-- [ ] GitHub Actions CI: install → lint → typecheck → unit tests → build
-- [ ] Scripts: `dev`, `build`, `start`, `lint`, `typecheck`, `test`, `test:e2e`, `generate:types`, `migrate:create`, `migrate`
+- [x] `pnpm create payload-app@latest -t website` (Postgres), commit untouched baseline
+- [x] Remove template pieces not needed (keep Pages, Posts, Media, Categories, Users, Header, Footer, SEO/redirects/form-builder/search plugins); commit
+- [x] TS strict, ESLint (next + import order), Prettier, `lint-staged` + `husky` pre-commit
+- [x] `lib/env.ts` with zod validation; `.env.example`
+- [x] `docker-compose.dev.yml` (Postgres 16 + volume); `pnpm dev` works against it
+- [x] Vitest + Playwright installed with one passing sample test each
+- [x] GitHub Actions CI: install → lint → typecheck → unit tests → build
+- [x] Scripts: `dev`, `build`, `start`, `lint`, `typecheck`, `test`, `test:e2e`, `generate:types`, `migrate:create`, `migrate`
 - **Done when:** fresh clone + `.env` + `docker compose -f docker-compose.dev.yml up -d && pnpm dev` gives working site + `/admin`; CI green.
 
 ### Phase 1 — Architecture skeleton & cross-cutting
-- [ ] Folder structure from section 3 (empty modules with `index.ts` where useful)
-- [ ] `lib/`: errors, result, logger (pino), money, dates, slug (+ unit tests for slug, money, dates)
-- [ ] `lib/payload.ts` singleton; `access/` functions; roles on Users
-- [ ] Middleware: request id, staging basic auth + noindex header, URL normalization
-- [ ] Security headers in `next.config`
-- [ ] `error.tsx`, `not-found.tsx` (Vietnamese, with contact links)
-- [ ] `docs/decisions/ADR-001-monolith-next-payload.md`
+- [x] Folder structure from section 3 (empty modules with `index.ts` where useful)
+- [x] `lib/`: errors, result, logger (pino), money, dates, slug (+ unit tests for slug, money, dates)
+- [x] `lib/payload.ts` singleton; `access/` functions; roles on Users
+- [x] Middleware: request id, staging basic auth + noindex header, URL normalization
+- [x] Security headers in `next.config`
+- [x] `error.tsx`, `not-found.tsx` (Vietnamese, with contact links)
+- [x] `docs/decisions/ADR-001-monolith-next-payload.md`
 - **Done when:** unit tests pass for lib utils; staging mode blocks unauthenticated access locally; errors render friendly pages.
 
 ### Phase 2 — Data model
@@ -426,7 +429,8 @@ pnpm dev                                          # site + /admin
 pnpm generate:types                               # after schema changes
 pnpm migrate:create && pnpm migrate               # DB migrations
 pnpm seed                                         # sample data
-pnpm lint && pnpm typecheck && pnpm test
+pnpm lint && pnpm typecheck && pnpm test          # unit tests, no DB
+pnpm test:int                                     # Payload Local API against .env DB
 pnpm test:e2e
 ```
 
