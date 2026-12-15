@@ -1,18 +1,27 @@
 import Link from 'next/link'
-import React from 'react'
 
+import { ContactLinks } from '@/components/layout/ContactLinks'
 import { Button } from '@/components/ui/button'
+import { FALLBACK_CONTACT } from '@/features/content'
 
 export default function NotFound() {
   return (
-    <div className="container py-28">
+    <main className="container py-20">
       <div className="prose max-w-none">
-        <h1 style={{ marginBottom: 0 }}>404</h1>
-        <p className="mb-4">This page could not be found.</p>
+        <p className="text-sm text-muted-foreground">Lỗi 404</p>
+        <h1 className="mb-2">Không tìm thấy trang</h1>
+        <p className="mb-6">
+          Trang bạn tìm có thể đã đổi địa chỉ hoặc không còn nữa. Bạn có thể quay về trang chủ hoặc
+          nhắn cho shop để được tư vấn mẫu hoa.
+        </p>
       </div>
-      <Button asChild variant="default">
-        <Link href="/">Go home</Link>
-      </Button>
-    </div>
+      <div className="flex flex-col gap-4">
+        <Button asChild className="min-h-11 w-fit">
+          <Link href="/">Về trang chủ</Link>
+        </Button>
+        {/* TODO(manh): read contact from SiteSettings (Phase 2) */}
+        <ContactLinks contact={FALLBACK_CONTACT} />
+      </div>
+    </main>
   )
 }
