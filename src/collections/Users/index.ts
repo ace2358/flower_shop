@@ -14,7 +14,6 @@ const makeFirstUserAdmin: CollectionBeforeChangeHook = async ({ data, operation,
 
 export const Users: CollectionConfig = {
   slug: 'users',
-  labels: { singular: 'Người dùng', plural: 'Người dùng' },
   access: {
     admin: canAccessAdmin,
     create: isAdmin,
