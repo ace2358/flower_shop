@@ -4,6 +4,7 @@ import * as migration_20261215_095758_site_settings_and_footer_policies from './
 import * as migration_20261215_100053_media_sizes_and_required_alt from './20261215_100053_media_sizes_and_required_alt';
 import * as migration_20261215_100206_categories_type_content_drafts from './20261215_100206_categories_type_content_drafts';
 import * as migration_20261215_100344_products from './20261215_100344_products';
+import * as migration_20261215_100424_delivery_areas from './20261215_100424_delivery_areas';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261215_100344_products.up,
     down: migration_20261215_100344_products.down,
-    name: '20261215_100344_products'
+    name: '20261215_100344_products',
+  },
+  {
+    up: migration_20261215_100424_delivery_areas.up,
+    down: migration_20261215_100424_delivery_areas.down,
+    name: '20261215_100424_delivery_areas'
   },
 ];

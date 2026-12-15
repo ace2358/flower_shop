@@ -6,3 +6,4 @@
  */
 export { FALLBACK_CONTACT, toTelHref, type ContactInfo } from './contact'
 export type { SiteSettingsView } from './site-settings.types'
+export type { DeliveryAreaView } from './delivery-area.types'

@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     products: Product;
     categories: Category;
+    'delivery-areas': DeliveryArea;
     pages: Page;
     posts: Post;
     media: Media;
@@ -92,6 +93,7 @@ export interface Config {
   collectionsSelect: {
     products: ProductsSelect<false> | ProductsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    'delivery-areas': DeliveryAreasSelect<false> | DeliveryAreasSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -377,6 +379,63 @@ export interface Category {
     image?: (number | null) | Media;
     description?: string | null;
   };
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "delivery-areas".
+ */
+export interface DeliveryArea {
+  id: number;
+  /**
+   * Ví dụ "Quận 1", "Bình Thạnh", "TP. Thủ Đức".
+   */
+  district: string;
+  /**
+   * Nhập số nguyên VND, ví dụ 450000 (= 450.000 ₫).
+   */
+  fee: number;
+  /**
+   * Đặt trước giờ này sẽ được giao trong ngày.
+   */
+  sameDayCutoff: string;
+  /**
+   * Viết riêng cho từng quận (địa danh, thời gian giao…) để tốt cho SEO.
+   */
+  intro?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  /**
+   * Bỏ chọn để tạm ngưng giao khu vực này.
+   */
+  isActive?: boolean | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -1065,6 +1124,10 @@ export interface PayloadLockedDocument {
         value: number | Category;
       } | null)
     | ({
+        relationTo: 'delivery-areas';
+        value: number | DeliveryArea;
+      } | null)
+    | ({
         relationTo: 'pages';
         value: number | Page;
       } | null)
@@ -1199,6 +1262,29 @@ export interface CategoriesSelect<T extends boolean = true> {
         image?: T;
         description?: T;
       };
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "delivery-areas_select".
+ */
+export interface DeliveryAreasSelect<T extends boolean = true> {
+  district?: T;
+  fee?: T;
+  sameDayCutoff?: T;
+  intro?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  isActive?: T;
   generateSlug?: T;
   slug?: T;
   updatedAt?: T;

@@ -9,6 +9,7 @@ import { defaultLexical } from '@/fields/defaultLexical'
 import { env } from '@/lib/env'
 
 import { Categories } from './collections/Categories'
+import { DeliveryAreas } from './collections/DeliveryAreas'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
@@ -67,7 +68,7 @@ export default buildConfig({
       connectionString: env.DATABASE_URI,
     },
   }),
-  collections: [Products, Categories, Pages, Posts, Media, Users],
+  collections: [Products, Categories, DeliveryAreas, Pages, Posts, Media, Users],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [SiteSettings, Header, Footer],
   plugins,
