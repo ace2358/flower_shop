@@ -11,6 +11,7 @@ import { env } from '@/lib/env'
 import { Categories } from './collections/Categories'
 import { DeliveryAreas } from './collections/DeliveryAreas'
 import { Media } from './collections/Media'
+import { Orders } from './collections/Orders'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Products } from './collections/Products'
@@ -68,7 +69,7 @@ export default buildConfig({
       connectionString: env.DATABASE_URI,
     },
   }),
-  collections: [Products, Categories, DeliveryAreas, Pages, Posts, Media, Users],
+  collections: [Orders, Products, Categories, DeliveryAreas, Pages, Posts, Media, Users],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [SiteSettings, Header, Footer],
   plugins,

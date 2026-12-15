@@ -67,6 +67,7 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    orders: Order;
     products: Product;
     categories: Category;
     'delivery-areas': DeliveryArea;
@@ -91,6 +92,7 @@ export interface Config {
     };
   };
   collectionsSelect: {
+    orders: OrdersSelect<false> | OrdersSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     'delivery-areas': DeliveryAreasSelect<false> | DeliveryAreasSelect<true>;
@@ -156,6 +158,60 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders".
+ */
+export interface Order {
+  id: number;
+  /**
+   * Tự tạo khi lưu, ví dụ HOA-2702-0001.
+   */
+  code?: string | null;
+  status: 'new' | 'confirmed' | 'paid' | 'delivering' | 'done' | 'cancelled';
+  paymentMethod: 'vietqr' | 'cod';
+  items: {
+    product?: (number | null) | Product;
+    qty: number;
+    /**
+     * Tự điền từ mẫu hoa nếu để trống.
+     */
+    nameSnapshot?: string | null;
+    /**
+     * Tự điền giá hiện tại nếu để trống.
+     */
+    priceSnapshot?: number | null;
+    note?: string | null;
+    id?: string | null;
+  }[];
+  subtotal?: number | null;
+  /**
+   * Lấy theo khu vực nếu để trống.
+   */
+  deliveryFee?: number | null;
+  total?: number | null;
+  customerName: string;
+  /**
+   * Lưu dạng 0xxxxxxxxx
+   */
+  customerPhone: string;
+  recipientName: string;
+  /**
+   * Lưu dạng 0xxxxxxxxx
+   */
+  recipientPhone: string;
+  address: string;
+  deliveryArea: number | DeliveryArea;
+  deliveryDate: string;
+  timeSlot: '08-10' | '10-12' | '12-14' | '14-16' | '16-18' | '18-20';
+  cardMessage?: string | null;
+  /**
+   * Khách không thấy ghi chú này.
+   */
+  internalNote?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1116,6 +1172,10 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'orders';
+        value: number | Order;
+      } | null)
+    | ({
         relationTo: 'products';
         value: number | Product;
       } | null)
@@ -1204,6 +1264,40 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders_select".
+ */
+export interface OrdersSelect<T extends boolean = true> {
+  code?: T;
+  status?: T;
+  paymentMethod?: T;
+  items?:
+    | T
+    | {
+        product?: T;
+        qty?: T;
+        nameSnapshot?: T;
+        priceSnapshot?: T;
+        note?: T;
+        id?: T;
+      };
+  subtotal?: T;
+  deliveryFee?: T;
+  total?: T;
+  customerName?: T;
+  customerPhone?: T;
+  recipientName?: T;
+  recipientPhone?: T;
+  address?: T;
+  deliveryArea?: T;
+  deliveryDate?: T;
+  timeSlot?: T;
+  cardMessage?: T;
+  internalNote?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
