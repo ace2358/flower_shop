@@ -101,8 +101,9 @@
       "eslint --fix",
       "prettier --write"
     ],
-    "*.{json,md,css,scss,yml,yaml}": [
+    "*.{cjs,json,md,css,scss,yml,yaml}": [
       "prettier --write"
     ]
-  }
+  },
+  "packageManager": "pnpm@10.28.0"
 }
