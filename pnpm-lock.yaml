@@ -23,9 +23,6 @@ importers:
       '@payloadcms/plugin-form-builder':
         specifier: 3.96.0
         version: 3.96.0(@types/react@19.2.14)(monaco-editor@0.58.0)(next@16.4.6(@babel/core@7.29.19)(@playwright/test@1.63.0)(@types/node@22.19.9)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)(sass@1.77.4))(payload@3.96.0(graphql@16.15.0)(typescript@5.7.3))(react-dom@19.2.9(react@19.2.9))(react@19.2.9)(typescript@5.7.3)
-      '@payloadcms/plugin-nested-docs':
-        specifier: 3.96.0
-        version: 3.96.0(payload@3.96.0(graphql@16.15.0)(typescript@5.7.3))
       '@payloadcms/plugin-redirects':
         specifier: 3.96.0
         version: 3.96.0(payload@3.96.0(graphql@16.15.0)(typescript@5.7.3))
@@ -1616,11 +1613,6 @@ packages:
       payload: 3.96.0
       react: ~19.0.9 || ~19.1.10 || ~19.2.9 || ^19.3.1
       react-dom: ~19.0.9 || ~19.1.10 || ~19.2.9 || ^19.3.1
-
-  '@payloadcms/plugin-nested-docs@3.96.0':
-    resolution: {integrity: sha512-JDMttkA1QaP8ADgMou8ZepelvyZHlCDOQuShrxuViP8lQifyXFZdAggvUOaW/Rqr7J/J+8PFP7nztlUhxU4DDA==}
-    peerDependencies:
-      payload: 3.96.0
 
   '@payloadcms/plugin-redirects@3.96.0':
     resolution: {integrity: sha512-oHOmpqPC+k/qQqy6Qb2biz/4qudahiRjc7Un9MHx6mjgckS0z7Rd4xzIWOrnNOf3+cH+kTG1fQM0b1jW4VlFTw==}
@@ -6439,10 +6431,6 @@ snapshots:
       - next
       - supports-color
       - typescript
-
-  '@payloadcms/plugin-nested-docs@3.96.0(payload@3.96.0(graphql@16.15.0)(typescript@5.7.3))':
-    dependencies:
-      payload: 3.96.0(graphql@16.15.0)(typescript@5.7.3)
 
   '@payloadcms/plugin-redirects@3.96.0(payload@3.96.0(graphql@16.15.0)(typescript@5.7.3))':
     dependencies:

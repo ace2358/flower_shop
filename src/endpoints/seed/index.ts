@@ -134,6 +134,8 @@ export const seed = async ({
         data: {
           title: category,
           slug: category,
+          type: 'style',
+          _status: 'published',
         },
       }),
     ),
