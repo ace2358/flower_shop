@@ -18,6 +18,7 @@ phase-by-phase plan. Decisions are recorded in [docs/decisions](./docs/decisions
 cp .env.example .env              # then set PAYLOAD_SECRET (openssl rand -hex 32)
 docker compose -f docker-compose.dev.yml up -d
 pnpm install
+pnpm migrate && pnpm seed         # schema + sample shop data (editor@example.com / editor-dev-password)
 pnpm dev                          # http://localhost:3000 and http://localhost:3000/admin
 ```
 

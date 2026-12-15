@@ -1,6 +1,11 @@
 # Phase 2: Data model
 
-Status: **Draft, waiting for Manh's review.** No code until approved.
+Status: **Approved 2026-12-15, implemented.** Deviations during implementation:
+- Orders: staff (editor/admin) can create orders in the admin for phone/Zalo orders; the
+  public still can't. Snapshots, delivery fee and totals are recomputed by a hook.
+- Order-code collision retry moves to the Phase 5 order service (the unique index guards it).
+- Posts keep the template revalidation hook until Phase 4 moves blog routes to `/blog`.
+- `lib/phone.ts` (VN phone normalisation) added early because Orders use it.
 
 ## Scope
 
