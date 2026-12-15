@@ -28,12 +28,12 @@ Seeding uses placeholders for all of these; the schema doesn't block on them.
 
 | # | Question | Who | Used for |
 |---|---|---|---|
-| 1 | Real delivery districts, fees, same-day cutoff (§13) | Bim | DeliveryAreas seed |
+| 1 | Real delivery districts, fees, same-day cutoff (§13) | Manh | DeliveryAreas seed |
 | 2 | Shop name, hotline, Zalo/Messenger/Facebook URLs, address, opening hours | Manh | SiteSettings seed |
 | 3 | Bank BIN / account no. / name for VietQR (§13) | Manh | SiteSettings (left empty) |
-| 4 | COD allowed? (§13) | Bim | `paymentMethod` keeps `cod`; Phase 5 can hide it |
+| 4 | COD allowed? (§13) | Manh | `paymentMethod` keeps `cod`; Phase 5 can hide it |
 | 5 | Flower list and colour list for filters | Mom | `flowers[]`, `colors[]` select options |
-| 6 | Delivery time slots | Bim | `timeSlot` options. Proposed: 08–10, 10–12, 12–14, 14–16, 16–18, 18–20 |
+| 6 | Delivery time slots | Manh | `timeSlot` options. Proposed: 08–10, 10–12, 12–14, 14–16, 16–18, 18–20 |
 | 7 | Vietnamese admin UI (`@payloadcms/translations`) | Manh | Asked earlier; family admin usability |
 
 ## Design
