@@ -12,11 +12,13 @@ import { hero } from '@/heros/config'
 import { revalidateDelete, revalidatePage } from './hooks/revalidatePage'
 import { isEditorOrAdmin } from '../../access/isEditorOrAdmin'
 import { publishedOnly } from '../../access/publishedOnly'
-import { Archive } from '../../blocks/ArchiveBlock/config'
 import { CallToAction } from '../../blocks/CallToAction/config'
 import { Content } from '../../blocks/Content/config'
+import { FaqBlock } from '../../blocks/Faq/config'
 import { FormBlock } from '../../blocks/Form/config'
 import { MediaBlock } from '../../blocks/MediaBlock/config'
+import { ProductGridBlock } from '../../blocks/ProductGrid/config'
+import { TestimonialsBlock } from '../../blocks/Testimonials/config'
 import { populatePublishedAt } from '../../hooks/populatePublishedAt'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 
@@ -73,7 +75,15 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock],
+              blocks: [
+                ProductGridBlock,
+                CallToAction,
+                Content,
+                FaqBlock,
+                TestimonialsBlock,
+                MediaBlock,
+                FormBlock,
+              ],
               required: true,
               admin: {
                 initCollapsed: true,

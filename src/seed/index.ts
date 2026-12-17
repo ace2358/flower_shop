@@ -201,6 +201,63 @@ export async function seed(payload: Payload): Promise<void> {
     overrideAccess: true,
   })
 
+  log('home page')
+  await upsert(payload, 'pages', 'slug', 'home', {
+    title: 'Trang chủ',
+    slug: 'home',
+    _status: 'published',
+    hero: {
+      type: 'lowImpact',
+      richText: richText(
+        heading('Hoa tươi giao nhanh tại TP.HCM', 'h1'),
+        paragraph(
+          'Bó hoa, giỏ hoa, lan hồ điệp cho sinh nhật, khai trương, tình yêu. Nhắn Zalo hoặc gọi để đặt, giao trong ngày.',
+        ),
+      ),
+    },
+    layout: [
+      { blockType: 'productGrid', heading: 'Mẫu hoa nổi bật', source: 'featured', limit: 8 },
+      {
+        blockType: 'productGrid',
+        heading: 'Hoa sinh nhật',
+        source: 'category',
+        category: categoryIds.get('hoa-sinh-nhat'),
+        limit: 4,
+      },
+      {
+        blockType: 'faq',
+        heading: 'Câu hỏi thường gặp',
+        items: [
+          {
+            question: 'Shop có giao hoa trong ngày không?',
+            answer:
+              'Có. Đặt trước giờ chốt của từng quận (thường là 14:00) để nhận hoa trong ngày.',
+          },
+          {
+            question: 'Thanh toán thế nào?',
+            answer: 'Chuyển khoản qua mã VietQR sau khi shop xác nhận đơn.',
+          },
+        ],
+      },
+      {
+        blockType: 'testimonials',
+        heading: 'Khách hàng nói gì',
+        // TODO(manh): replace with real customer feedback before go-live.
+        items: [
+          {
+            quote: 'Hoa tươi, gói đẹp, giao đúng giờ. (nội dung mẫu)',
+            name: 'Khách mẫu',
+            note: 'Quận 3',
+          },
+        ],
+      },
+    ],
+    meta: {
+      description:
+        'Tiệm hoa tươi gia đình tại TP.HCM: hoa sinh nhật, khai trương, tình yêu, lan hồ điệp. Giao nhanh trong ngày, nhắn Zalo hoặc gọi để đặt hoa.',
+    },
+  })
+
   log(
     `done: ${categoryIds.size} categories, ${productIds.size} products, ${DISTRICTS.length} districts, ${POSTS.length} posts`,
   )
