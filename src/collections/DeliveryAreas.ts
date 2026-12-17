@@ -1,3 +1,5 @@
+import { PATH_PREFIX } from '@/features/seo/paths'
+
 import { isEditorOrAdmin } from '../access/isEditorOrAdmin'
 import { publishedOnly } from '../access/publishedOnly'
 import { moneyField } from '../fields/money'
@@ -12,7 +14,10 @@ export const validateCutoff = (value: unknown): true | string =>
   (typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value)) ||
   'Nhập giờ dạng HH:mm, ví dụ 14:00.'
 
-const revalidate = revalidateOnPublish({ pathPrefix: '/giao-hoa', tag: 'delivery-areas' })
+const revalidate = revalidateOnPublish({
+  pathPrefix: PATH_PREFIX['delivery-areas'],
+  tag: 'delivery-areas',
+})
 
 /** Districts the shop delivers to; each has a public page at /giao-hoa/[slug]. */
 export const DeliveryAreas: CollectionConfig<'delivery-areas'> = {
@@ -91,7 +96,7 @@ export const DeliveryAreas: CollectionConfig<'delivery-areas'> = {
       index: true,
       admin: { position: 'sidebar', description: 'Bỏ chọn để tạm ngưng giao khu vực này.' },
     },
-    slugField({ from: 'district', pathPrefix: '/giao-hoa' }),
+    slugField({ from: 'district', pathPrefix: PATH_PREFIX['delivery-areas'] }),
   ],
   hooks: {
     afterChange: [revalidate.afterChange],

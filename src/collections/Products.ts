@@ -1,3 +1,5 @@
+import { PATH_PREFIX } from '@/features/seo/paths'
+
 import { isEditorOrAdmin } from '../access/isEditorOrAdmin'
 import { publishedOnly } from '../access/publishedOnly'
 import { moneyField } from '../fields/money'
@@ -42,7 +44,7 @@ export const SIZE_OPTIONS = [
   { label: 'Lớn (L)', value: 'L' },
 ]
 
-const revalidate = revalidateOnPublish({ pathPrefix: '/san-pham', tag: 'products' })
+const revalidate = revalidateOnPublish({ pathPrefix: PATH_PREFIX.products, tag: 'products' })
 
 export const Products: CollectionConfig<'products'> = {
   slug: 'products',
@@ -193,7 +195,7 @@ export const Products: CollectionConfig<'products'> = {
       admin: { position: 'sidebar' },
     },
     ...publishWindowFields(),
-    slugField({ from: 'name', pathPrefix: '/san-pham' }),
+    slugField({ from: 'name', pathPrefix: PATH_PREFIX.products }),
   ],
   hooks: {
     afterChange: [revalidate.afterChange],

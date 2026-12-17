@@ -6,9 +6,14 @@ import { RelatedPosts } from '@/blocks/RelatedPosts/Component'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { PayloadRedirects } from '@/components/PayloadRedirects'
 import RichText from '@/components/RichText'
+import { toImageView } from '@/features/content/media.mapper'
+import { jsonLd } from '@/features/seo/json-ld'
+import { JsonLd } from '@/features/seo/JsonLd'
+import { PATH_PREFIX, pathFor } from '@/features/seo/paths'
+import { pageMetadata, siteUrl } from '@/features/seo/seo.service'
+import { absoluteUrl } from '@/features/seo/seo.text'
 import { PostHero } from '@/heros/PostHero'
 import type { Post } from '@/payload-types'
-import { generateMeta } from '@/utilities/generateMeta'
 import configPromise from '@payload-config'
 
 import PageClient from './page.client'
@@ -46,7 +51,7 @@ export default async function Post({ params: paramsPromise }: Args) {
   const { slug = '' } = await paramsPromise
   // Decode to support slugs with special characters
   const decodedSlug = decodeURIComponent(slug)
-  const url = '/posts/' + decodedSlug
+  const url = pathFor('posts', decodedSlug)
   const post = await queryPostBySlug({ slug: decodedSlug })
 
   if (!post) return <PayloadRedirects url={url} />
@@ -59,6 +64,33 @@ export default async function Post({ params: paramsPromise }: Args) {
       <PayloadRedirects disableNotFound url={url} />
 
       {draft && <LivePreviewListener />}
+
+      <JsonLd
+        data={[
+          jsonLd.article(
+            {
+              title: post.title,
+              url: absoluteUrl(siteUrl(), url),
+              description: post.meta?.description || post.excerpt,
+              imageUrls: [toImageView(post.heroImage)?.url].filter((u): u is string => Boolean(u)),
+              datePublished: post.publishedAt,
+              dateModified: post.updatedAt,
+              authorNames: (post.populatedAuthors ?? [])
+                .map((a) => a.name)
+                .filter((n): n is string => Boolean(n)),
+            },
+            siteUrl(),
+          ),
+          jsonLd.breadcrumbs(
+            [
+              { name: 'Trang chủ', path: '/' },
+              { name: 'Blog', path: PATH_PREFIX.posts },
+              { name: post.title, path: url },
+            ],
+            siteUrl(),
+          ),
+        ]}
+      />
 
       <PostHero post={post} />
 
@@ -83,7 +115,15 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
   const decodedSlug = decodeURIComponent(slug)
   const post = await queryPostBySlug({ slug: decodedSlug })
 
-  return generateMeta({ doc: post })
+  return pageMetadata({
+    path: pathFor('posts', decodedSlug),
+    titles: [post?.meta?.title, post?.title],
+    descriptions: [post?.meta?.description, post?.excerpt],
+    images: [toImageView(post?.meta?.image), toImageView(post?.heroImage)],
+    type: 'article',
+    publishedTime: post?.publishedAt,
+    modifiedTime: post?.updatedAt,
+  })
 }
 
 const queryPostBySlug = cache(async ({ slug }: { slug: string }) => {

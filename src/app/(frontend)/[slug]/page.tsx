@@ -6,8 +6,12 @@ import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { PayloadRedirects } from '@/components/PayloadRedirects'
 import { homeStatic } from '@/features/content/home-static'
+import { toImageView } from '@/features/content/media.mapper'
+import { jsonLd } from '@/features/seo/json-ld'
+import { JsonLd } from '@/features/seo/JsonLd'
+import { pathFor } from '@/features/seo/paths'
+import { pageMetadata, siteUrl } from '@/features/seo/seo.service'
 import { RenderHero } from '@/heros/RenderHero'
-import { generateMeta } from '@/utilities/generateMeta'
 import configPromise from '@payload-config'
 
 import PageClient from './page.client'
@@ -75,6 +79,18 @@ export default async function Page({ params: paramsPromise }: Args) {
 
       {draft && <LivePreviewListener />}
 
+      {slug !== 'home' && (
+        <JsonLd
+          data={jsonLd.breadcrumbs(
+            [
+              { name: 'Trang chủ', path: '/' },
+              { name: page.title, path: pathFor('pages', decodedSlug) },
+            ],
+            siteUrl(),
+          )}
+        />
+      )}
+
       <RenderHero {...hero} />
       <RenderBlocks blocks={layout} />
     </article>
@@ -89,7 +105,15 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
     slug: decodedSlug,
   })
 
-  return generateMeta({ doc: page })
+  const isHome = decodedSlug === 'home'
+  return pageMetadata({
+    path: pathFor('pages', decodedSlug),
+    // Home: only an explicit SEO title; otherwise the shop name is the title.
+    titles: isHome ? [page?.meta?.title] : [page?.meta?.title, page?.title],
+    descriptions: [page?.meta?.description],
+    images: [toImageView(page?.meta?.image)],
+    isHome,
+  })
 }
 
 const queryPageBySlug = cache(async ({ slug }: { slug: string }) => {

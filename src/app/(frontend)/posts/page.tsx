@@ -4,6 +4,9 @@ import React from 'react'
 import { CollectionArchive } from '@/components/CollectionArchive'
 import { PageRange } from '@/components/PageRange'
 import { Pagination } from '@/components/Pagination'
+import { BLOG_DESCRIPTION } from '@/features/content/blog-copy'
+import { PATH_PREFIX } from '@/features/seo/paths'
+import { pageMetadata } from '@/features/seo/seo.service'
 import configPromise from '@payload-config'
 
 import PageClient from './page.client'
@@ -58,8 +61,10 @@ export default async function Page() {
   )
 }
 
-export function generateMetadata(): Metadata {
-  return {
-    title: `Payload Website Template Posts`,
-  }
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    path: PATH_PREFIX.posts,
+    titles: ['Blog'],
+    descriptions: [BLOG_DESCRIPTION],
+  })
 }
