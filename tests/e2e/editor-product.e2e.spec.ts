@@ -43,6 +43,21 @@ test.describe('Editor publishes a product', () => {
     const query = `/api/products?where[slug][equals]=${slug}`
     expect((await (await anon.get(query)).json()).totalDocs).toBe(0)
 
+    // The draft's page is 404 for the public, but visible in draft mode (preview link).
+    const path = `/san-pham/${slug}`
+    expect((await anon.get(path)).status()).toBe(404)
+    const secret = process.env.PREVIEW_SECRET
+    if (secret) {
+      const preview = await api.get(
+        `/next/preview?path=${encodeURIComponent(path)}&previewSecret=${secret}`,
+        { maxRedirects: 0 },
+      )
+      expect([307, 308]).toContain(preview.status())
+      const draftPage = await api.get(path)
+      expect(draftPage.status()).toBe(200)
+      expect(await draftPage.text()).toContain(name)
+    }
+
     const published = await api.patch(`/api/products/${id}`, { data: { _status: 'published' } })
     expect(published.ok()).toBeTruthy()
     expect((await (await anon.get(query)).json()).totalDocs).toBe(1)
