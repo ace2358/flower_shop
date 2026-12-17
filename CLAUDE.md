@@ -81,7 +81,7 @@ flower-shop/
 │  │  │  ├─ dat-hoa/page.tsx               # order form
 │  │  │  ├─ dat-hoa/thanh-cong/page.tsx    # order success + VietQR
 │  │  │  ├─ not-found.tsx, error.tsx
-│  │  │  ├─ sitemap.ts, robots.ts
+│  │  │  ├─ sitemap.ts                 # robots.ts lives at src/app/robots.ts (Next requires the app root)
 │  │  └─ (payload)/            # admin + API (from template, don't restructure)
 │  ├─ payload.config.ts
 │  ├─ collections/             # Payload collection configs ONLY (schema, access, hooks wiring)
@@ -178,8 +178,9 @@ Same for `PaymentProvider { createPaymentInstruction(order): PaymentInstruction 
 
 ### 4.5 Builders for SEO
 `features/seo/` exposes pure functions:
-- `buildMetadata({ doc, type, path }): Metadata` with fallbacks
-- `jsonLd.product(view)`, `jsonLd.florist(settings)`, `jsonLd.breadcrumbs(items)`, `jsonLd.faq(items)`, `jsonLd.article(post)` (typed with `schema-dts`)
+- `buildMetadata(input, defaults): Metadata` with fallbacks (`pageMetadata(input)` in `seo.service.ts` loads the defaults)
+- `jsonLd.product(view)`, `jsonLd.florist(settings)`, `jsonLd.breadcrumbs(items)`, `jsonLd.faq(items)`, `jsonLd.article(post)` (typed with `schema-dts`), rendered with `<JsonLd>`
+- `paths.ts`: the single map of public URL prefixes (`pathFor('products', slug)`). Canonicals, sitemap, admin preview and revalidation all use it; never hard-code `/san-pham` etc.
 Pure + unit-tested. Pages just call them.
 
 ### 4.6 Reusable field builders
@@ -365,11 +366,11 @@ Build with field builders from `src/fields/`. All public content collections: `v
 - **Done when:** editor role can create/publish a product with images in admin; public sees only published; types regenerate cleanly.
 
 ### Phase 3 — SEO foundation
-- [ ] `features/seo/buildMetadata` with fallbacks (title ≤ 60, description 140–160, canonical, OG/Twitter, `lang="vi"`)
-- [ ] JSON-LD builders (Florist/LocalBusiness, Product+Offer, BreadcrumbList, FAQPage, BlogPosting) with `schema-dts`, unit-tested
-- [ ] `sitemap.ts` from DB (products, categories, posts, districts, pages) + image entries
-- [ ] `robots.ts` (block `/admin`, `/api`, success page; block all when `SITE_INDEXABLE=false`)
-- [ ] SEO plugin `generateTitle/Description/URL` configured for live Google preview in admin
+- [x] `features/seo/buildMetadata` with fallbacks (title ≤ 60, description 140–160, canonical, OG/Twitter, `lang="vi"`)
+- [x] JSON-LD builders (Florist/LocalBusiness, Product+Offer, BreadcrumbList, FAQPage, BlogPosting) with `schema-dts`, unit-tested
+- [x] `sitemap.ts` from DB (products, categories, posts, districts, pages) + image entries
+- [x] `robots.ts` (block `/admin`, `/api`, success page; block all when `SITE_INDEXABLE=false`)
+- [x] SEO plugin `generateTitle/Description/URL` configured for live Google preview in admin
 - **Done when:** each route type outputs correct `<title>`, meta, canonical, OG, and valid JSON-LD (validate with Google Rich Results Test on staging).
 
 ### Phase 4 — Public UI (prototype)
@@ -395,6 +396,7 @@ Build with field builders from `src/fields/`. All public content collections: `v
 - [ ] Caddyfile with HTTPS; Cloudflare DNS; R2 bucket + public domain
 - [ ] GitHub Actions deploy: build image → GHCR → SSH `docker compose pull && up -d`; migrations on start
 - [ ] Uptime check; backup **restore test** once
+- [ ] Google Rich Results Test on staging for home, a product, a category (FAQ) and a post (Phase 3 "done when")
 - **Done when:** `staging.<domain>` live behind basic auth + noindex; family can log into `/admin` and add real content.
 
 ### Phase 7 — Content tooling & go-live

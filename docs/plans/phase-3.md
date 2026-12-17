@@ -1,6 +1,10 @@
 # Phase 3: SEO foundation
 
-Status: **draft, waiting for Manh's review**. Builds on Phase 2 (PR #4).
+Status: **approved** (PR #5) and implemented. Deviations:
+
+- `robots.ts` lives at `src/app/robots.ts`: Next only serves it from the app root, not a route group.
+- The sitemap refreshes on the collections' existing tags (`products`, `categories`, `delivery-areas`, `posts-sitemap`, `pages-sitemap`) rather than a new `sitemap` tag, so no hook changes were needed.
+- The Rich Results Test on staging was added to the Phase 6 checklist.
 
 ## Scope
 
