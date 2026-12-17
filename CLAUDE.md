@@ -320,13 +320,13 @@ export async function createOrderAction(input: unknown): Promise<Result<{ code: 
 
 Build with field builders from `src/fields/`. All public content collections: `versions: { drafts: true }`, SEO tab, slug.
 
-- **Products**: name, slug, price (int VND), salePrice?, priceNote?, images[] (Media, ≥1), shortDescription, description (rich text), categories[], occasions[], flowers[] (select/hasMany), colors[], size (S/M/L), isAvailable, isFeatured, availableFrom?, availableTo?, seo
-- **Categories**: name, slug, type (`occasion | flower-type | style`), intro (rich text), faq[] (question, answer), heroImage, seo
+- **Products**: name, slug, occasions[] and categories[] are both relations to Categories filtered by type; price (int VND), salePrice?, priceNote?, images[] (Media, ≥1), shortDescription, description (rich text), categories[], occasions[], flowers[] (select/hasMany), colors[], size (S/M/L), isAvailable, isFeatured, availableFrom?, availableTo?, seo
+- **Categories**: title (exposed as `name` in view models), slug, type (`occasion | flower-type | style`), intro (rich text), faq[] (question, answer), heroImage, seo
 - **Posts**: title, slug, heroImage, excerpt, content, relatedProducts[], categories[], publishedAt, author, seo
 - **Pages**: block layout (Hero, ProductGrid, RichText, FAQ, CTA, Testimonials) for landing/about/policies/campaigns
 - **DeliveryAreas**: district, slug, fee (int), sameDayCutoff (HH:mm), intro (rich text, unique per district), seo
-- **Orders**: code (`HOA-YYMM-####`), customerName, customerPhone, items[] (product rel, nameSnapshot, priceSnapshot, qty, note), recipientName, recipientPhone, address, deliveryArea rel, deliveryDate, timeSlot, cardMessage, subtotal, deliveryFee, total, paymentMethod (`vietqr | cod`), status (`new | confirmed | paid | delivering | done | cancelled`), internalNote. **Snapshot prices** at order time.
-- **Media**: alt (required), caption?, focal point on; image sizes `thumb 320`, `card 640`, `large 1280`, `og 1200x630`; WebP output; filename rewritten to slug.
+- **Orders**: private; staff can create/edit in admin (phone/Zalo orders), the website creates via Server Action; totals, snapshots and delivery fee always recomputed by the `prepareOrder` hook. code (`HOA-YYMM-####`), customerName, customerPhone, items[] (product rel, nameSnapshot, priceSnapshot, qty, note), recipientName, recipientPhone, address, deliveryArea rel, deliveryDate, timeSlot, cardMessage, subtotal, deliveryFee, total, paymentMethod (`vietqr | cod`), status (`new | confirmed | paid | delivering | done | cancelled`), internalNote. **Snapshot prices** at order time.
+- **Media**: alt (required), caption?, focal point on; image sizes `thumb 320`, `card 640`, `large 1280`, `og 1200x630`; WebP output; images only, ≤ 10 MB; filename rewritten to slug of alt.
 - **Users**: name, role (`admin | editor`)
 - **Globals**: SiteSettings (shopName, hotline, zaloUrl, messengerUrl, facebookUrl, address, geo, openingHours, bank info for VietQR, defaultOgImage), Header (nav), Footer (links, policies)
 
@@ -356,12 +356,12 @@ Build with field builders from `src/fields/`. All public content collections: `v
 - **Done when:** unit tests pass for lib utils; staging mode blocks unauthenticated access locally; errors render friendly pages.
 
 ### Phase 2 — Data model
-- [ ] `src/fields/`: slugField, moneyField, seoTab (SEO plugin), altTextField, publishWindowFields
-- [ ] Collections: Products, Categories (+type), DeliveryAreas, Orders, Media updates, Posts adjustments
-- [ ] Globals: SiteSettings, Header, Footer
-- [ ] Hooks: revalidate on publish, Media filename rewrite, Order code generation (`beforeChange`, create)
-- [ ] Migrations created and committed; `generate:types`
-- [ ] Seed script (`pnpm seed`): ~8 products, 5 occasion categories, 3 districts, 2 posts, SiteSettings
+- [x] `src/fields/`: slugField, moneyField, seoTab (SEO plugin), altTextField, publishWindowFields
+- [x] Collections: Products, Categories (+type), DeliveryAreas, Orders, Media updates, Posts adjustments
+- [x] Globals: SiteSettings, Header, Footer
+- [x] Hooks: revalidate on publish, Media filename rewrite, Order code generation (`beforeChange`, create)
+- [x] Migrations created and committed; `generate:types`
+- [x] Seed script (`pnpm seed`): ~8 products, 5 occasion categories, 3 districts, 2 posts, SiteSettings
 - **Done when:** editor role can create/publish a product with images in admin; public sees only published; types regenerate cleanly.
 
 ### Phase 3 — SEO foundation
@@ -428,7 +428,7 @@ docker compose -f docker-compose.dev.yml up -d   # local Postgres
 pnpm dev                                          # site + /admin
 pnpm generate:types                               # after schema changes
 pnpm migrate:create && pnpm migrate               # DB migrations
-pnpm seed                                         # sample data
+pnpm seed                                         # sample data (idempotent; refuses production)
 pnpm lint && pnpm typecheck && pnpm test          # unit tests, no DB
 pnpm test:int                                     # Payload Local API against .env DB
 pnpm test:e2e

@@ -1,9 +1,8 @@
 /**
  * Shop contact channels shown on every page (ContactBar, error pages).
  *
- * TODO(manh): replace with the SiteSettings global in Phase 2 (hotline, zaloUrl,
- * messengerUrl). Real values are an open question (CLAUDE.md §13), so they are empty
- * for now and the UI hides any channel that is not set.
+ * Values come from the SiteSettings global (`site-settings.service.ts`).
+ * FALLBACK_CONTACT is used when settings can't be loaded; the UI hides unset channels.
  */
 export type ContactInfo = {
   /** Display form, e.g. "0901 234 567" */

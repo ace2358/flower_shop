@@ -9,14 +9,27 @@ import {
 
 import { anyone } from '../access/anyone'
 import { isEditorOrAdmin } from '../access/isEditorOrAdmin'
+import { altTextField } from '../fields/alt-text'
+import { renameUpload } from '../hooks/renameUpload'
 
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, ImageSize } from 'payload'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+const webp = { format: 'webp', options: { quality: 80 } } as const
+
+/** Sizes from CLAUDE.md §8. All WebP. */
+const imageSizes: ImageSize[] = [
+  { name: 'thumb', width: 320, formatOptions: webp },
+  { name: 'card', width: 640, formatOptions: webp },
+  { name: 'large', width: 1280, formatOptions: webp },
+  { name: 'og', width: 1200, height: 630, crop: 'center', formatOptions: webp },
+]
+
 export const Media: CollectionConfig = {
   slug: 'media',
+  labels: { singular: 'Ảnh', plural: 'Thư viện ảnh' },
   folders: true,
   access: {
     create: isEditorOrAdmin,
@@ -24,12 +37,11 @@ export const Media: CollectionConfig = {
     read: anyone,
     update: isEditorOrAdmin,
   },
+  hooks: {
+    beforeOperation: [renameUpload],
+  },
   fields: [
-    {
-      name: 'alt',
-      type: 'text',
-      //required: true,
-    },
+    altTextField(),
     {
       name: 'caption',
       type: 'richText',
@@ -41,42 +53,13 @@ export const Media: CollectionConfig = {
     },
   ],
   upload: {
-    // Upload to the public/media directory in Next.js making them publicly accessible even outside of Payload
+    // Local disk in dev. Phase 6 switches to Cloudflare R2 via @payloadcms/storage-s3.
     staticDir: path.resolve(dirname, '../../public/media'),
-    adminThumbnail: 'thumbnail',
+    adminThumbnail: 'thumb',
     focalPoint: true,
-    imageSizes: [
-      {
-        name: 'thumbnail',
-        width: 300,
-      },
-      {
-        name: 'square',
-        width: 500,
-        height: 500,
-      },
-      {
-        name: 'small',
-        width: 600,
-      },
-      {
-        name: 'medium',
-        width: 900,
-      },
-      {
-        name: 'large',
-        width: 1400,
-      },
-      {
-        name: 'xlarge',
-        width: 1920,
-      },
-      {
-        name: 'og',
-        width: 1200,
-        height: 630,
-        crop: 'center',
-      },
-    ],
+    mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'],
+    formatOptions: webp,
+    resizeOptions: { width: 2400, withoutEnlargement: true },
+    imageSizes,
   },
 }

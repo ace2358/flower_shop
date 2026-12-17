@@ -5,6 +5,9 @@ import { PreviewSearchParams } from '@/app/(frontend)/next/preview/route'
 const collectionPrefixMap: Partial<Record<CollectionSlug, string>> = {
   posts: '/posts',
   pages: '',
+  categories: '/hoa',
+  products: '/san-pham',
+  'delivery-areas': '/giao-hoa',
 }
 
 type Props = {

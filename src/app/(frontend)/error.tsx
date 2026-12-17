@@ -38,7 +38,7 @@ export default function ErrorPage({ error, reset }: Props) {
             <Link href="/">Về trang chủ</Link>
           </Button>
         </div>
-        {/* TODO(manh): read contact from SiteSettings (Phase 2) */}
+        {/* Client boundary can't load SiteSettings; the layout's ContactBar (Phase 4) shows them. */}
         <ContactLinks contact={FALLBACK_CONTACT} />
       </div>
     </main>

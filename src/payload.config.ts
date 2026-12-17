@@ -9,12 +9,16 @@ import { defaultLexical } from '@/fields/defaultLexical'
 import { env } from '@/lib/env'
 
 import { Categories } from './collections/Categories'
+import { DeliveryAreas } from './collections/DeliveryAreas'
 import { Media } from './collections/Media'
+import { Orders } from './collections/Orders'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
+import { Products } from './collections/Products'
 import { Users } from './collections/Users'
-import { Footer } from './Footer/config'
-import { Header } from './Header/config'
+import { Footer } from './globals/Footer/config'
+import { Header } from './globals/Header/config'
+import { SiteSettings } from './globals/SiteSettings/config'
 import { plugins } from './plugins'
 import { getServerSideURL } from './utilities/getURL'
 
@@ -27,9 +31,6 @@ export default buildConfig({
       // The `BeforeLogin` component renders a message that you see while logging into your admin panel.
       // Feel free to delete this at any time. Simply remove the line below.
       beforeLogin: ['@/components/BeforeLogin'],
-      // The `BeforeDashboard` component renders the 'welcome' block that you see after logging into your admin panel.
-      // Feel free to delete this at any time. Simply remove the line below.
-      beforeDashboard: ['@/components/BeforeDashboard'],
     },
     importMap: {
       baseDir: path.resolve(dirname),
@@ -65,12 +66,15 @@ export default buildConfig({
       connectionString: env.DATABASE_URI,
     },
   }),
-  collections: [Pages, Posts, Media, Categories, Users],
+  collections: [Orders, Products, Categories, DeliveryAreas, Pages, Posts, Media, Users],
   cors: [getServerSideURL()].filter(Boolean),
-  globals: [Header, Footer],
+  globals: [SiteSettings, Header, Footer],
   plugins,
   secret: env.PAYLOAD_SECRET,
   sharp,
+  upload: {
+    limits: { fileSize: 10_000_000 }, // 10 MB per upload
+  },
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
