@@ -4,10 +4,12 @@ import { draftMode } from 'next/headers'
 import React from 'react'
 
 import { AdminBar } from '@/components/AdminBar'
+import { ContactBar, hasContactChannels } from '@/components/layout/ContactBar'
+import { SiteFooter } from '@/components/layout/SiteFooter'
+import { SiteHeader } from '@/components/layout/SiteHeader'
+import { getLayoutData } from '@/features/content/layout.service'
 import { JsonLd } from '@/features/seo/JsonLd'
 import { getFloristJsonLd } from '@/features/seo/seo.service'
-import { Footer } from '@/Footer/Component'
-import { Header } from '@/Header/Component'
 import { getServerSideURL } from '@/utilities/getURL'
 import { cn } from '@/utilities/ui'
 
@@ -17,7 +19,7 @@ import './globals.css'
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { isEnabled } = await draftMode()
-  const floristLd = await getFloristJsonLd()
+  const [floristLd, layout] = await Promise.all([getFloristJsonLd(), getLayoutData()])
 
   return (
     <html className={cn(GeistSans.variable, GeistMono.variable)} lang="vi" suppressHydrationWarning>
@@ -26,16 +28,22 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
       </head>
       <body>
+        <a
+          href="#noi-dung"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:px-4 focus:py-3 focus:shadow"
+        >
+          Bỏ qua, đến nội dung chính
+        </a>
         <JsonLd data={floristLd} />
-        <AdminBar
-          adminBarProps={{
-            preview: isEnabled,
-          }}
-        />
-
-        <Header />
-        {children}
-        <Footer />
+        <AdminBar adminBarProps={{ preview: isEnabled }} />
+        <SiteHeader shopName={layout.shopName} nav={layout.headerNav} />
+        <main id="noi-dung" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter {...layout} />
+        <ContactBar contact={layout.contact} />
+        {/* Room so the fixed mobile contact bar never covers the footer. */}
+        {hasContactChannels(layout.contact) && <div aria-hidden className="h-16 md:hidden" />}
       </body>
     </html>
   )

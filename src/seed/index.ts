@@ -176,6 +176,10 @@ export async function seed(payload: Payload): Promise<void> {
     data: {
       shopName: 'Tiệm Hoa (tên tạm)',
       address: 'TP. Hồ Chí Minh',
+      // Placeholders so the contact bar renders in dev and e2e.
+      hotline: '0900 000 000',
+      zaloUrl: 'https://zalo.me/0900000000',
+      messengerUrl: 'https://m.me/tiemhoa.placeholder',
       openingHours: [
         { days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], opens: '07:00', closes: '21:00' },
       ],
