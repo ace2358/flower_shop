@@ -76,7 +76,7 @@ flower-shop/
 │  │  │  ├─ page.tsx                       # landing
 │  │  │  ├─ hoa/[slug]/page.tsx            # category / occasion
 │  │  │  ├─ san-pham/[slug]/page.tsx       # product
-│  │  │  ├─ blog/page.tsx, blog/[slug]/page.tsx
+│  │  │  ├─ blog/page.tsx, blog/[slug]/page.tsx, blog/trang/[n]/page.tsx  # /posts/* 308 → /blog/*
 │  │  │  ├─ giao-hoa/[slug]/page.tsx       # delivery area
 │  │  │  ├─ dat-hoa/page.tsx               # order form
 │  │  │  ├─ dat-hoa/thanh-cong/page.tsx    # order success + VietQR
@@ -324,7 +324,7 @@ Build with field builders from `src/fields/`. All public content collections: `v
 - **Products**: name, slug, occasions[] and categories[] are both relations to Categories filtered by type; price (int VND), salePrice?, priceNote?, images[] (Media, ≥1), shortDescription, description (rich text), categories[], occasions[], flowers[] (select/hasMany), colors[], size (S/M/L), isAvailable, isFeatured, availableFrom?, availableTo?, seo
 - **Categories**: title (exposed as `name` in view models), slug, type (`occasion | flower-type | style`), intro (rich text), faq[] (question, answer), heroImage, seo
 - **Posts**: title, slug, heroImage, excerpt, content, relatedProducts[], categories[], publishedAt, author, seo
-- **Pages**: block layout (Hero, ProductGrid, RichText, FAQ, CTA, Testimonials) for landing/about/policies/campaigns
+- **Pages**: block layout (Hero, ProductGrid, RichText (`content`), FAQ, CTA, Testimonials, plus MediaBlock and Form) for landing/about/policies/campaigns. Link fields can target pages, posts, categories, products and districts
 - **DeliveryAreas**: district, slug, fee (int), sameDayCutoff (HH:mm), intro (rich text, unique per district), seo
 - **Orders**: private; staff can create/edit in admin (phone/Zalo orders), the website creates via Server Action; totals, snapshots and delivery fee always recomputed by the `prepareOrder` hook. code (`HOA-YYMM-####`), customerName, customerPhone, items[] (product rel, nameSnapshot, priceSnapshot, qty, note), recipientName, recipientPhone, address, deliveryArea rel, deliveryDate, timeSlot, cardMessage, subtotal, deliveryFee, total, paymentMethod (`vietqr | cod`), status (`new | confirmed | paid | delivering | done | cancelled`), internalNote. **Snapshot prices** at order time.
 - **Media**: alt (required), caption?, focal point on; image sizes `thumb 320`, `card 640`, `large 1280`, `og 1200x630`; WebP output; images only, ≤ 10 MB; filename rewritten to slug of alt.
@@ -374,11 +374,11 @@ Build with field builders from `src/fields/`. All public content collections: `v
 - **Done when:** each route type outputs correct `<title>`, meta, canonical, OG, and valid JSON-LD (validate with Google Rich Results Test on staging).
 
 ### Phase 4 — Public UI (prototype)
-- [ ] Layout: Header (nav from global), Footer, sticky ContactBar (Zalo, Messenger, Call)
-- [ ] Components: ProductCard, ProductGrid, PriceTag, Breadcrumbs, FAQ, RichText renderer, Gallery
-- [ ] Pages: landing (Pages blocks), `/hoa/[slug]`, `/san-pham/[slug]`, `/blog`, `/blog/[slug]`, `/giao-hoa/[slug]`
-- [ ] Internal linking: product ↔ categories, post → related products, category → related posts
-- [ ] Draft preview / live preview working for Products and Posts
+- [x] Layout: Header (nav from global), Footer, sticky ContactBar (Zalo, Messenger, Call)
+- [x] Components: ProductCard, ProductGrid, PriceTag, Breadcrumbs, FAQ, RichText renderer, Gallery
+- [x] Pages: landing (Pages blocks), `/hoa/[slug]`, `/san-pham/[slug]`, `/blog`, `/blog/[slug]`, `/giao-hoa/[slug]`
+- [x] Internal linking: product ↔ categories, post → related products, category → related posts
+- [x] Draft preview / live preview working for Products and Posts
 - **Done when:** all pages render from seeded data, mobile-friendly, Lighthouse mobile SEO ≥ 95 and performance ≥ 85 locally.
 
 ### Phase 5 — Order flow
