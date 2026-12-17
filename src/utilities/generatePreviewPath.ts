@@ -1,17 +1,10 @@
-import { PayloadRequest, CollectionSlug } from 'payload'
-
 import { PreviewSearchParams } from '@/app/(frontend)/next/preview/route'
+import { pathFor, type RoutedCollection } from '@/features/seo/paths'
 
-const collectionPrefixMap: Partial<Record<CollectionSlug, string>> = {
-  posts: '/posts',
-  pages: '',
-  categories: '/hoa',
-  products: '/san-pham',
-  'delivery-areas': '/giao-hoa',
-}
+import type { PayloadRequest } from 'payload'
 
 type Props = {
-  collection: keyof typeof collectionPrefixMap
+  collection: RoutedCollection
   slug: string
   req: PayloadRequest
 }
@@ -21,15 +14,10 @@ export const generatePreviewPath = ({ collection, slug }: Props) => {
     return null
   }
 
-  // Encode to support slugs with special characters
-  const encodedSlug = encodeURIComponent(slug)
-
   const encodedParams = new URLSearchParams({
-    path: `${collectionPrefixMap[collection]}/${encodedSlug}`,
+    path: pathFor(collection, slug),
     previewSecret: process.env.PREVIEW_SECRET || '',
   } satisfies PreviewSearchParams)
 
-  const url = `/next/preview?${encodedParams.toString()}`
-
-  return url
+  return `/next/preview?${encodedParams.toString()}`
 }

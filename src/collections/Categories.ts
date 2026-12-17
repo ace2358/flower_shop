@@ -1,3 +1,5 @@
+import { PATH_PREFIX } from '@/features/seo/paths'
+
 import { isEditorOrAdmin } from '../access/isEditorOrAdmin'
 import { publishedOnly } from '../access/publishedOnly'
 import { seoTab } from '../fields/seo'
@@ -13,7 +15,7 @@ export const CATEGORY_TYPES = [
   { label: 'Kiểu dáng (bó, giỏ, lẵng…)', value: 'style' },
 ] as const
 
-const revalidate = revalidateOnPublish({ pathPrefix: '/hoa', tag: 'categories' })
+const revalidate = revalidateOnPublish({ pathPrefix: PATH_PREFIX.categories, tag: 'categories' })
 
 /**
  * Occasion / flower type / style pages at /hoa/[slug]. The field stays `title` (template
@@ -84,7 +86,7 @@ export const Categories: CollectionConfig<'categories'> = {
         seoTab(),
       ],
     },
-    slugField({ from: 'title', pathPrefix: '/hoa' }),
+    slugField({ from: 'title', pathPrefix: PATH_PREFIX.categories }),
   ],
   hooks: {
     afterChange: [revalidate.afterChange],
