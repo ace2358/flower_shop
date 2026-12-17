@@ -21,7 +21,7 @@ export function seoTab(): Tab {
       }),
       MetaTitleField({ hasGenerateFn: true }),
       MetaImageField({ relationTo: 'media' }),
-      MetaDescriptionField({}),
+      MetaDescriptionField({ hasGenerateFn: true }),
       PreviewField({
         hasGenerateFn: true,
         titlePath: 'meta.title',
