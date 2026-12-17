@@ -3,6 +3,7 @@ import React from 'react'
 
 import { CardPostData } from '@/components/Card'
 import { CollectionArchive } from '@/components/CollectionArchive'
+import { pageMetadata } from '@/features/seo/seo.service'
 import { Search } from '@/search/Component'
 import configPromise from '@payload-config'
 
@@ -83,8 +84,6 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
   )
 }
 
-export function generateMetadata(): Metadata {
-  return {
-    title: `Payload Website Template Search`,
-  }
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({ path: '/search', titles: ['Tìm kiếm'], descriptions: [], noindex: true })
 }
