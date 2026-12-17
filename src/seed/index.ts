@@ -194,7 +194,7 @@ export async function seed(payload: Payload): Promise<void> {
         { link: { type: 'custom', url: '/hoa/hoa-sinh-nhat', label: 'Hoa sinh nhật' } },
         { link: { type: 'custom', url: '/hoa/hoa-khai-truong', label: 'Hoa khai trương' } },
         { link: { type: 'custom', url: '/hoa/hoa-tinh-yeu', label: 'Hoa tình yêu' } },
-        { link: { type: 'custom', url: '/posts', label: 'Blog' } },
+        { link: { type: 'custom', url: '/blog', label: 'Blog' } },
       ],
     },
     context,

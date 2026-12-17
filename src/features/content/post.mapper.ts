@@ -24,6 +24,7 @@ export const toPostView = (doc: Post): PostView => ({
   categories: populated<Category>(doc.categories).map(toCategoryLinkView),
   // Only published products come back populated for the public; drafts stay ids and drop out.
   relatedProducts: populated<Product>(doc.relatedProducts).map(toProductCardView),
+  relatedPosts: populated<Post>(doc.relatedPosts).map(toPostCardView),
   authors: (doc.populatedAuthors ?? [])
     .map((a) => a.name?.trim())
     .filter((n): n is string => Boolean(n)),

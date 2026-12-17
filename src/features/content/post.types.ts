@@ -17,6 +17,7 @@ export type PostView = PostCardView & {
   content: Post['content']
   categories: CategoryLinkView[]
   relatedProducts: ProductCardView[]
+  relatedPosts: PostCardView[]
   authors: string[]
   updatedAt: string | null
   seo: SeoFieldsView

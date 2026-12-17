@@ -184,7 +184,7 @@ describe('article', () => {
     const ld = article(
       {
         title: 'Cách giữ hoa tươi lâu',
-        url: `${siteUrl}/posts/giu-hoa-tuoi`,
+        url: `${siteUrl}/blog/giu-hoa-tuoi`,
         imageUrls: ['/api/media/file/p.webp'],
         datePublished: '2026-12-01T03:00:00.000Z',
         authorNames: ['Mẹ'],
