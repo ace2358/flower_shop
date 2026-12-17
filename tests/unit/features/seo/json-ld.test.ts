@@ -48,6 +48,8 @@ const productView: ProductView = {
   isFeatured: false,
   availableFrom: null,
   availableTo: null,
+  seo: { title: null, description: null, image: null },
+  updatedAt: null,
 }
 
 describe('florist', () => {

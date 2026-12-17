@@ -1,4 +1,5 @@
 import type { ImageView } from '@/features/content/media.mapper'
+import type { SeoFieldsView } from '@/features/seo/seo.mapper'
 import type { Category, Product } from '@/payload-types'
 
 export type CategoryType = Category['type']
@@ -11,6 +12,8 @@ export type CategoryView = CategoryLinkView & {
   heroImage: ImageView | null
   intro: Category['intro'] | null
   faq: FaqItemView[]
+  seo: SeoFieldsView
+  updatedAt: string | null
 }
 
 export type ProductCardView = {
@@ -38,4 +41,6 @@ export type ProductView = ProductCardView & {
   isFeatured: boolean
   availableFrom: string | null
   availableTo: string | null
+  seo: SeoFieldsView
+  updatedAt: string | null
 }

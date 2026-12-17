@@ -1,45 +1,25 @@
 import { draftMode } from 'next/headers'
-import { getPayload, type RequiredDataFromCollectionSlug } from 'payload'
-import React, { cache } from 'react'
+import { type RequiredDataFromCollectionSlug } from 'payload'
+import React from 'react'
 
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { PayloadRedirects } from '@/components/PayloadRedirects'
 import { homeStatic } from '@/features/content/home-static'
 import { toImageView } from '@/features/content/media.mapper'
+import { getPageBySlug, listPageSlugs } from '@/features/content/page.service'
 import { jsonLd } from '@/features/seo/json-ld'
 import { JsonLd } from '@/features/seo/JsonLd'
 import { pathFor } from '@/features/seo/paths'
 import { pageMetadata, siteUrl } from '@/features/seo/seo.service'
 import { RenderHero } from '@/heros/RenderHero'
-import configPromise from '@payload-config'
 
 import PageClient from './page.client'
 
 import type { Metadata } from 'next'
 
 export async function generateStaticParams() {
-  const payload = await getPayload({ config: configPromise })
-  const pages = await payload.find({
-    collection: 'pages',
-    draft: false,
-    limit: 1000,
-    overrideAccess: false,
-    pagination: false,
-    select: {
-      slug: true,
-    },
-  })
-
-  const params = pages.docs
-    ?.filter((doc) => {
-      return doc.slug !== 'home'
-    })
-    .map(({ slug }) => {
-      return { slug }
-    })
-
-  return params
+  return (await listPageSlugs()).map((slug) => ({ slug }))
 }
 
 type Args = {
@@ -56,9 +36,7 @@ export default async function Page({ params: paramsPromise }: Args) {
   const url = '/' + decodedSlug
   let page: RequiredDataFromCollectionSlug<'pages'> | null
 
-  page = await queryPageBySlug({
-    slug: decodedSlug,
-  })
+  page = await getPageBySlug(decodedSlug, draft)
 
   // Remove this code once your website is seeded
   if (!page && slug === 'home') {
@@ -101,9 +79,8 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
   const { slug = 'home' } = await paramsPromise
   // Decode to support slugs with special characters
   const decodedSlug = decodeURIComponent(slug)
-  const page = await queryPageBySlug({
-    slug: decodedSlug,
-  })
+  const { isEnabled: draft } = await draftMode()
+  const page = await getPageBySlug(decodedSlug, draft)
 
   const isHome = decodedSlug === 'home'
   return pageMetadata({
@@ -115,24 +92,3 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
     isHome,
   })
 }
-
-const queryPageBySlug = cache(async ({ slug }: { slug: string }) => {
-  const { isEnabled: draft } = await draftMode()
-
-  const payload = await getPayload({ config: configPromise })
-
-  const result = await payload.find({
-    collection: 'pages',
-    draft,
-    limit: 1,
-    pagination: false,
-    overrideAccess: draft,
-    where: {
-      slug: {
-        equals: slug,
-      },
-    },
-  })
-
-  return result.docs?.[0] || null
-})
