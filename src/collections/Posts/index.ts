@@ -15,8 +15,10 @@ import {
 } from '@payloadcms/richtext-lexical'
 import { slugField } from 'payload'
 
+import { PATH_PREFIX } from '@/features/seo/paths'
+import { revalidateOnPublish } from '@/hooks/revalidateOnPublish'
+
 import { populateAuthors } from './hooks/populateAuthors'
-import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
 import { isEditorOrAdmin } from '../../access/isEditorOrAdmin'
 import { publishedOnly } from '../../access/publishedOnly'
 import { Banner } from '../../blocks/Banner/config'
@@ -24,6 +26,12 @@ import { MediaBlock } from '../../blocks/MediaBlock/config'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 
 import type { CollectionConfig } from 'payload'
+
+const revalidate = revalidateOnPublish({
+  pathPrefix: PATH_PREFIX.posts,
+  tag: 'posts',
+  listPaths: [PATH_PREFIX.posts],
+})
 
 export const Posts: CollectionConfig<'posts'> = {
   slug: 'posts',
@@ -234,9 +242,9 @@ export const Posts: CollectionConfig<'posts'> = {
     slugField(),
   ],
   hooks: {
-    afterChange: [revalidatePost],
+    afterChange: [revalidate.afterChange],
     afterRead: [populateAuthors],
-    afterDelete: [revalidateDelete],
+    afterDelete: [revalidate.afterDelete],
   },
   versions: {
     drafts: {

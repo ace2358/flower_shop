@@ -1,6 +1,12 @@
 # Phase 4: Public UI (prototype)
 
-Status: **draft, waiting for Manh's review**.
+Status: **approved** (PR #7) and implemented. Deviations:
+
+- Live preview for products, categories and districts was already wired in Phase 2; this phase makes their pages read drafts in draft mode. An e2e covers the preview link instead of a separate preview test.
+- The template `Card`/`CollectionArchive` stay for the `/search` page only (links fixed to the URL map).
+- Link fields can now target categories, products and districts (same migration as the blocks), so nav and CTAs can point at shop pages.
+- Posts switched from the template `revalidatePost` to the shared `revalidateOnPublish` (tag `posts`, also revalidates `/blog`).
+- No README screenshots: Lighthouse scores are in the PR instead.
 
 ## Scope
 

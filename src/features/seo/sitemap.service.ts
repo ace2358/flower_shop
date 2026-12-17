@@ -14,13 +14,7 @@ import { toSitemap, type SitemapItem } from './sitemap'
 import type { MetadataRoute } from 'next'
 
 /** Tags revalidated by the collections' publish hooks; any of them refreshes the sitemap. */
-export const SITEMAP_TAGS = [
-  'products',
-  'categories',
-  'delivery-areas',
-  'posts-sitemap',
-  'pages-sitemap',
-]
+export const SITEMAP_TAGS = ['products', 'categories', 'delivery-areas', 'posts', 'pages-sitemap']
 
 const imageUrl = (m: number | Media | null | undefined) => {
   const v = toImageView(m)

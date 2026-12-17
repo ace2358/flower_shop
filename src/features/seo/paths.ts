@@ -5,7 +5,7 @@
  */
 export const PATH_PREFIX = {
   pages: '',
-  posts: '/posts',
+  posts: '/blog',
   categories: '/hoa',
   products: '/san-pham',
   'delivery-areas': '/giao-hoa',

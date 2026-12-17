@@ -2,7 +2,7 @@ import Link from 'next/link'
 import React from 'react'
 
 import { Button, type ButtonProps } from '@/components/ui/button'
-import type { Page, Post } from '@/payload-types'
+import { linkHref } from '@/features/content/nav'
 import { cn } from '@/utilities/ui'
 
 type CMSLinkType = {
@@ -11,10 +11,7 @@ type CMSLinkType = {
   className?: string
   label?: string | null
   newTab?: boolean | null
-  reference?: {
-    relationTo: 'pages' | 'posts'
-    value: Page | Post | string | number
-  } | null
+  reference?: { relationTo: string; value: unknown } | null
   size?: ButtonProps['size'] | null
   type?: 'custom' | 'reference' | null
   url?: string | null
@@ -33,12 +30,7 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
     url,
   } = props
 
-  const href =
-    type === 'reference' && typeof reference?.value === 'object' && reference.value.slug
-      ? `${reference?.relationTo !== 'pages' ? `/${reference?.relationTo}` : ''}/${
-          reference.value.slug
-        }`
-      : url
+  const href = linkHref({ type, url, reference })
 
   if (!href) return null
 

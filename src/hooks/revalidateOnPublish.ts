@@ -9,6 +9,8 @@ type Options = {
   pathPrefix: string
   /** Cache tag for lists and the sitemap, e.g. 'products'. */
   tag: string
+  /** List pages that show this collection (e.g. '/blog'), revalidated with the doc. */
+  listPaths?: string[]
 }
 
 /**
@@ -36,7 +38,11 @@ export function pathsToRevalidate(
  * On publish, unpublish, slug change or delete: revalidate the doc's page, the home page
  * (featured lists) and the collection tag (lists, sitemap). Never blocks the save.
  */
-export function revalidateOnPublish<T extends Publishable>({ pathPrefix, tag }: Options) {
+export function revalidateOnPublish<T extends Publishable>({
+  pathPrefix,
+  tag,
+  listPaths = [],
+}: Options) {
   const run = (
     paths: string[],
     logger: { info: (msg: string) => void; error: (o: unknown, msg: string) => void },
@@ -44,7 +50,7 @@ export function revalidateOnPublish<T extends Publishable>({ pathPrefix, tag }: 
     if (paths.length === 0) return
     try {
       for (const path of paths) revalidatePath(path)
-      revalidatePath('/')
+      for (const path of ['/', ...listPaths]) revalidatePath(path)
       revalidateTag(tag, 'max')
       logger.info(`Revalidated ${paths.join(', ')} and tag ${tag}`)
     } catch (err) {

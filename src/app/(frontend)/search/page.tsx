@@ -7,8 +7,6 @@ import { pageMetadata } from '@/features/seo/seo.service'
 import { Search } from '@/search/Component'
 import configPromise from '@payload-config'
 
-import PageClient from './page.client'
-
 import type { Metadata } from 'next/types'
 
 type Args = {
@@ -64,7 +62,6 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
 
   return (
     <div className="pt-24 pb-24">
-      <PageClient />
       <div className="container mb-16">
         <div className="prose dark:prose-invert max-w-none text-center">
           <h1 className="mb-8 lg:mb-16">Search</h1>
