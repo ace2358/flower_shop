@@ -16,8 +16,6 @@ import { PostHero } from '@/heros/PostHero'
 import type { Post } from '@/payload-types'
 import configPromise from '@payload-config'
 
-import PageClient from './page.client'
-
 import type { Metadata } from 'next'
 
 export async function generateStaticParams() {
@@ -58,8 +56,6 @@ export default async function Post({ params: paramsPromise }: Args) {
 
   return (
     <article className="pt-16 pb-16">
-      <PageClient />
-
       {/* Allows redirects for valid pages too */}
       <PayloadRedirects disableNotFound url={url} />
 

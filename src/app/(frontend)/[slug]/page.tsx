@@ -14,8 +14,6 @@ import { pathFor } from '@/features/seo/paths'
 import { pageMetadata, siteUrl } from '@/features/seo/seo.service'
 import { RenderHero } from '@/heros/RenderHero'
 
-import PageClient from './page.client'
-
 import type { Metadata } from 'next'
 
 export async function generateStaticParams() {
@@ -51,7 +49,6 @@ export default async function Page({ params: paramsPromise }: Args) {
 
   return (
     <article className="pt-16 pb-24">
-      <PageClient />
       {/* Allows redirects for valid pages too */}
       <PayloadRedirects disableNotFound url={url} />
 

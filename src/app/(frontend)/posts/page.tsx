@@ -9,8 +9,6 @@ import { PATH_PREFIX } from '@/features/seo/paths'
 import { pageMetadata } from '@/features/seo/seo.service'
 import configPromise from '@payload-config'
 
-import PageClient from './page.client'
-
 import type { Metadata } from 'next/types'
 
 export const dynamic = 'force-static'
@@ -34,7 +32,6 @@ export default async function Page() {
 
   return (
     <div className="pt-24 pb-24">
-      <PageClient />
       <div className="container mb-16">
         <div className="prose dark:prose-invert max-w-none">
           <h1>Posts</h1>
