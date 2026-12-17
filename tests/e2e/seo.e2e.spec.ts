@@ -41,4 +41,25 @@ test.describe('SEO metadata (seeded data)', () => {
       expect.arrayContaining(['Florist', 'BlogPosting', 'BreadcrumbList']),
     )
   })
+
+  test('sitemap.xml lists seeded content from the database', async ({ request }) => {
+    const response = await request.get('/sitemap.xml')
+    expect(response.status()).toBe(200)
+    const xml = await response.text()
+    for (const path of [
+      '/san-pham/bo-hong-pastel',
+      '/hoa/hoa-sinh-nhat',
+      '/posts/chon-hoa-sinh-nhat-theo-tinh-cach',
+      '/giao-hoa/',
+    ]) {
+      expect(xml).toContain(path)
+    }
+    expect(xml).toContain('<image:loc>')
+  })
+
+  test('robots.txt blocks everything when the site is not indexable', async ({ request }) => {
+    const response = await request.get('/robots.txt')
+    expect(response.status()).toBe(200)
+    expect(await response.text()).toMatch(/Disallow: \/\s*$/m)
+  })
 })

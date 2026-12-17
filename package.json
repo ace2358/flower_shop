@@ -6,7 +6,6 @@
   "scripts": {
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
     "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
-    "postbuild": "next-sitemap --config next-sitemap.config.cjs",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -49,7 +48,6 @@
     "graphql": "^16.8.2",
     "lucide-react": "0.563.0",
     "next": "16.4.6",
-    "next-sitemap": "^4.2.3",
     "payload": "3.96.0",
     "pino": "^10.4.0",
     "react": "19.2.9",
