@@ -1,3 +1,4 @@
+// Must live at the app root: Next only serves robots.ts from there (not inside a route group).
 import { buildRobots } from '@/features/seo/sitemap'
 import { env } from '@/lib/env'
 

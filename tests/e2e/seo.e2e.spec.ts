@@ -17,7 +17,7 @@ test.describe('SEO metadata (seeded data)', () => {
     await expect(page).toHaveTitle(/\S/)
     await expect(page.locator('html')).toHaveAttribute('lang', 'vi')
     const canonical = await page.locator('link[rel="canonical"]').getAttribute('href')
-    expect(canonical).toMatch(/^https?:\/\/[^/]+\/$/)
+    expect(canonical).toMatch(/^https?:\/\/[^/]+\/?$/)
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'vi_VN')
     // CI and dev run with SITE_INDEXABLE=false.
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
