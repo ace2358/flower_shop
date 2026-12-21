@@ -20,7 +20,7 @@ const text = (value: string, bold = false): TextNode => ({
   version: 1,
 })
 
-const block = (type: 'paragraph' | 'heading', children: TextNode[], tag?: 'h2' | 'h3') => ({
+const block = (type: 'paragraph' | 'heading', children: TextNode[], tag?: 'h1' | 'h2' | 'h3') => ({
   type,
   ...(tag ? { tag } : {}),
   children,
@@ -32,7 +32,7 @@ const block = (type: 'paragraph' | 'heading', children: TextNode[], tag?: 'h2' |
 })
 
 export const paragraph = (value: string) => block('paragraph', [text(value)])
-export const heading = (value: string, tag: 'h2' | 'h3' = 'h2') =>
+export const heading = (value: string, tag: 'h1' | 'h2' | 'h3' = 'h2') =>
   block('heading', [text(value)], tag)
 
 export function richText(...nodes: ReturnType<typeof block>[]) {

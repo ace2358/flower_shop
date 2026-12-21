@@ -1,4 +1,5 @@
 import { toImageView, toImageViews } from '@/features/content/media.mapper'
+import { toSeoFieldsView } from '@/features/seo/seo.mapper'
 import { toShopDateString } from '@/lib/dates'
 import type { Category, Product } from '@/payload-types'
 
@@ -19,6 +20,8 @@ export function toCategoryView(doc: Category): CategoryView {
     heroImage: toImageView(doc.heroImage),
     intro: doc.intro ?? null,
     faq: (doc.faq ?? []).map(({ question, answer }) => ({ question, answer })),
+    seo: toSeoFieldsView(doc.meta),
+    updatedAt: doc.updatedAt ?? null,
   }
 }
 
@@ -59,6 +62,8 @@ export function toProductView(doc: Product): ProductView {
     isFeatured: Boolean(doc.isFeatured),
     availableFrom: doc.availableFrom ?? null,
     availableTo: doc.availableTo ?? null,
+    seo: toSeoFieldsView(doc.meta),
+    updatedAt: doc.updatedAt ?? null,
   }
 }
 

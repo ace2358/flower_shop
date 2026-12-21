@@ -20,7 +20,7 @@ export default function ErrorPage({ error, reset }: Props) {
   }, [error])
 
   return (
-    <main className="container py-20">
+    <div className="container py-20">
       <div className="prose max-w-none">
         <h1 className="mb-2">Có lỗi xảy ra</h1>
         <p className="mb-6">
@@ -41,6 +41,6 @@ export default function ErrorPage({ error, reset }: Props) {
         {/* Client boundary can't load SiteSettings; the layout's ContactBar (Phase 4) shows them. */}
         <ContactLinks contact={FALLBACK_CONTACT} />
       </div>
-    </main>
+    </div>
   )
 }

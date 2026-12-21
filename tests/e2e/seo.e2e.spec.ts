@@ -25,7 +25,7 @@ test.describe('SEO metadata (seeded data)', () => {
   })
 
   test('a blog post has article metadata and BlogPosting + breadcrumbs', async ({ page }) => {
-    const path = '/posts/chon-hoa-sinh-nhat-theo-tinh-cach'
+    const path = '/blog/chon-hoa-sinh-nhat-theo-tinh-cach'
     const response = await page.goto(path)
     expect(response?.status()).toBe(200)
     await expect(page).toHaveTitle(/^Chọn hoa sinh nhật theo tính cách người nhận/)
@@ -49,7 +49,7 @@ test.describe('SEO metadata (seeded data)', () => {
     for (const path of [
       '/san-pham/bo-hong-pastel',
       '/hoa/hoa-sinh-nhat',
-      '/posts/chon-hoa-sinh-nhat-theo-tinh-cach',
+      '/blog/chon-hoa-sinh-nhat-theo-tinh-cach',
       '/giao-hoa/',
     ]) {
       expect(xml).toContain(path)

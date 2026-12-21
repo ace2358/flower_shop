@@ -1,3 +1,4 @@
+import type { SeoFieldsView } from '@/features/seo/seo.mapper'
 import type { DeliveryArea } from '@/payload-types'
 
 export type DeliveryAreaView = {
@@ -10,4 +11,5 @@ export type DeliveryAreaView = {
   sameDayCutoff: string
   intro: DeliveryArea['intro'] | null
   isActive: boolean
+  seo: SeoFieldsView
 }

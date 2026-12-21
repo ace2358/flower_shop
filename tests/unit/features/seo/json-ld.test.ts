@@ -48,6 +48,8 @@ const productView: ProductView = {
   isFeatured: false,
   availableFrom: null,
   availableTo: null,
+  seo: { title: null, description: null, image: null },
+  updatedAt: null,
 }
 
 describe('florist', () => {
@@ -182,7 +184,7 @@ describe('article', () => {
     const ld = article(
       {
         title: 'Cách giữ hoa tươi lâu',
-        url: `${siteUrl}/posts/giu-hoa-tuoi`,
+        url: `${siteUrl}/blog/giu-hoa-tuoi`,
         imageUrls: ['/api/media/file/p.webp'],
         datePublished: '2026-12-01T03:00:00.000Z',
         authorNames: ['Mẹ'],

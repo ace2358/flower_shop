@@ -83,7 +83,7 @@ describe('buildMetadata', () => {
   it('adds article times for posts', () => {
     const meta = buildMetadata(
       {
-        path: '/posts/cach-giu-hoa-tuoi',
+        path: '/blog/cach-giu-hoa-tuoi',
         titles: ['Cách giữ hoa tươi lâu'],
         descriptions: [],
         type: 'article',

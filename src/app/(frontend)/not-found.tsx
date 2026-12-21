@@ -8,7 +8,7 @@ export default async function NotFound() {
   const contact = await getContactInfoSafe()
 
   return (
-    <main className="container py-20">
+    <div className="container py-20">
       <div className="prose max-w-none">
         <p className="text-sm text-muted-foreground">Lỗi 404</p>
         <h1 className="mb-2">Không tìm thấy trang</h1>
@@ -23,6 +23,6 @@ export default async function NotFound() {
         </Button>
         <ContactLinks contact={contact} />
       </div>
-    </main>
+    </div>
   )
 }

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import React, { Fragment } from 'react'
 
 import { Media } from '@/components/Media'
+import { isRoutedCollection, pathFor } from '@/features/seo/paths'
 import type { Post } from '@/payload-types'
 import { cn } from '@/utilities/ui'
 import useClickableCard from '@/utilities/useClickableCard'
@@ -26,7 +27,8 @@ export const Card: React.FC<{
   const hasCategories = categories && Array.isArray(categories) && categories.length > 0
   const titleToUse = titleFromProps || title
   const sanitizedDescription = description?.replace(/\s/g, ' ') // replace non-breaking space with white space
-  const href = `/${relationTo}/${slug}`
+  const href =
+    relationTo && slug && isRoutedCollection(relationTo) ? pathFor(relationTo, slug) : '/'
 
   return (
     <article
