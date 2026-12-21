@@ -2,8 +2,9 @@
 
 > Put this file at the **repo root**. Read it fully before writing code.
 > Companion doc: `docs/ARCHITECTURE.md` (why). This file is the *how* and the *order of work*.
-> Owner: Manh (sole developer). Family users: Mom (content, flowers), Bim (business, orders).
-> Target: customer site live and taking orders **before Tết 2027 (~6 Feb 2027)**.
+> Owner: Manh, also called Bim (sole developer). Family users: Mom (content, flowers, operations), Thắng (business, finance, orders process).
+> Target: customer site live and indexed **before Tết 2027 (~6 Feb 2027)**; orders open at the soft launch after Tết (~22 Feb 2027), switched on from the admin.
+> Business decisions and the timeline live in the "Flower Planning" Google Sheet, which wins over this file where they differ.
 
 ---
 
@@ -305,7 +306,7 @@ export async function createOrderAction(input: unknown): Promise<Result<{ code: 
 **Bot protection**: Cloudflare Turnstile on public forms, verified server-side.
 
 **Auth & access (Payload)**
-- Roles: `admin` (Manh), `editor` (Mom, Bim). Access functions in `src/access/`.
+- Roles: `admin` (Manh), `editor` (Mom, Thắng). Access functions in `src/access/`.
 - Public can read only `_status: published` docs. Orders: no public read; create only via Server Action (not public REST create).
 
 **Environment** (`lib/env.ts`)
@@ -452,7 +453,8 @@ pnpm test:e2e
 ## 13. Open questions (ask Manh, don't assume)
 
 - Shop name + domain (`.vn` / `.com.vn` / free `biz.vn` if registered as hộ kinh doanh)
-- Hosting for staging/prod (DigitalOcean credit vs AZDIGI/Vietnix)
+- ~~Hosting~~: decided 2026-12-21, AZDIGI Pro VPS Platinum-2 (2 vCPU / 2 GB, HCM), 3-month term first
+- Soft launch date (orders open after Tết, ~22 Feb 2027)
 - COD allowed or prepaid only
 - Real delivery districts + fees + same-day cutoff
 - Bank details for VietQR
